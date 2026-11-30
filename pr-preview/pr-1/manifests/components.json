@@ -294,7 +294,7 @@
         {
           "id": "banner--banner-story",
           "name": "Banner",
-          "snippet": "const BannerStory = ({ bannerTitleText, bannerMessageText, showIcon }) => {\n  const [alerts, setAlerts] = useState([\n    createBanner(bannerMessageText, null, 'info'),\n    createBanner(bannerMessageText, null, 'info', false),\n    createBanner(bannerMessageText, null, 'info', true, 'Info Action'),\n    createBanner(bannerMessageText, bannerTitleText, 'info', false, null, 'Message Link'),\n    createBanner(bannerMessageText, null, 'warning'),\n    createBanner(bannerMessageText, null, 'warning', false),\n    createBanner(bannerMessageText, null, 'warning', true, 'Warning Action'),\n    createBanner(bannerMessageText, bannerTitleText, 'warning', false, null, 'Message Link'),\n    createBanner(bannerMessageText, null, 'danger'),\n    createBanner(bannerMessageText, null, 'danger', false),\n    createBanner(bannerMessageText, null, 'danger', true, 'Danger Action'),\n    createBanner(bannerMessageText, bannerTitleText, 'danger', false, null, 'Message Link'),\n    createBanner(bannerMessageText, null, 'success'),\n    createBanner(bannerMessageText, null, 'success', false),\n    createBanner(bannerMessageText, null, 'success', true, 'Success Action'),\n    createBanner(bannerMessageText, bannerTitleText, 'success', false, null, 'Message Link'),\n  ]);\n\n  const handleDismissed = (index) => {\n    alerts.splice(index, 1);\n    setAlerts([...alerts]);\n  };\n\n  return (\n    <React.Fragment>\n      {map(alerts, (alert, index) => (\n        <Banner\n          my={2}\n          showIcon={showIcon}\n          key={`banner-${index}`}\n          label={`banner-${index}`}\n          onDismiss={() => () => handleDismissed(index)}\n          onAction={alert.actionText ? () => action(alert.actionText)() : undefined}\n          {...alert}\n        />\n      ))}\n    </React.Fragment>\n  );\n};"
+          "snippet": "const BannerStory = ({ bannerTitleText, bannerMessageText, showIcon }) => {\n  const [alerts, setAlerts] = useState([\n    createBanner(bannerMessageText, null, 'info'),\n    createBanner(bannerMessageText, null, 'info', false),\n    createBanner(bannerMessageText, null, 'info', true, 'Info Action'),\n    createBanner(bannerMessageText, bannerTitleText, 'info', false, null, 'Message Link'),\n    createBanner(bannerMessageText, null, 'warning'),\n    createBanner(bannerMessageText, null, 'warning', false),\n    createBanner(bannerMessageText, null, 'warning', true, 'Warning Action'),\n    createBanner(bannerMessageText, bannerTitleText, 'warning', false, null, 'Message Link'),\n    createBanner(bannerMessageText, null, 'danger'),\n    createBanner(bannerMessageText, null, 'danger', false),\n    createBanner(bannerMessageText, null, 'danger', true, 'Danger Action'),\n    createBanner(bannerMessageText, bannerTitleText, 'danger', false, null, 'Message Link'),\n    createBanner(bannerMessageText, null, 'success'),\n    createBanner(bannerMessageText, null, 'success', false),\n    createBanner(bannerMessageText, null, 'success', true, 'Success Action'),\n    createBanner(bannerMessageText, bannerTitleText, 'success', false, null, 'Message Link'),\n  ]);\n\n  const handleDismissed = (index) => {\n    alerts.splice(index, 1);\n    setAlerts([...alerts]);\n  };\n\n  return (\n    <React.Fragment>\n      {map(alerts, (alert, index) => (\n        <Banner\n          my={2}\n          showIcon={showIcon}\n          key={`banner-${index}`}\n          label={`banner-${index}`}\n          onDismiss={() => handleDismissed(index)}\n          onAction={alert.actionText ? () => action(alert.actionText)() : undefined}\n          {...alert}\n        />\n      ))}\n    </React.Fragment>\n  );\n};"
         }
       ],
       "import": "import { Banner } from '@tidepool/design-system';\nimport React from 'react';"
@@ -432,11 +432,31 @@
                   "computed": false
                 },
                 {
+                  "value": "'primaryCondensed'",
+                  "computed": false
+                },
+                {
                   "value": "'secondary'",
                   "computed": false
                 },
                 {
+                  "value": "'secondaryCondensed'",
+                  "computed": false
+                },
+                {
                   "value": "'tertiary'",
+                  "computed": false
+                },
+                {
+                  "value": "'tertiaryCondensed'",
+                  "computed": false
+                },
+                {
+                  "value": "'quickAction'",
+                  "computed": false
+                },
+                {
+                  "value": "'quickActionCondensed'",
                   "computed": false
                 },
                 {
@@ -445,6 +465,10 @@
                 },
                 {
                   "value": "'textPrimary'",
+                  "computed": false
+                },
+                {
+                  "value": "'textPrimaryLink'",
                   "computed": false
                 },
                 {
@@ -485,6 +509,10 @@
                 },
                 {
                   "value": "'tab'",
+                  "computed": false
+                },
+                {
+                  "value": "'large'",
                   "computed": false
                 }
               ]
@@ -668,12 +696,12 @@
         {
           "id": "cards--cards",
           "name": "Default",
-          "snippet": "const Cards = () => {\n  const cards = [\n    {\n      title: 'Connect a Device Account',\n      subtitle: 'Does your patient use a Dexcom or twiist device? Automatically sync data from those devices with the patient\\'s permission.',\n      bannerImage: placeholderImage,\n      onClick: action('Connect a Device'),\n    },\n    {\n      title: 'Upload Data Directly with Tidepool Uploader',\n      subtitle: 'Tidepool Uploader supports over 85 devices. Download Tidepool Uploader to get started.',\n      bannerImage: placeholderImage,\n      onClick: action('Get Uploader'),\n    },\n  ];\n\n  return (\n    <Flex sx={{ gap: 3, flexWrap: ['wrap', null, 'nowrap'] }}>\n      {map(cards, card => <Card {...card} />)}\n    </Flex>\n  );\n};"
+          "snippet": "const Cards = () => {\n  const cards = [\n    {\n      title: 'Connect a Device Account',\n      subtitle: 'Does your patient use a Dexcom or twiist device? Automatically sync data from those devices with the patient\\'s permission.',\n      bannerImage: placeholderImage,\n      onClick: action('Connect a Device'),\n    },\n    {\n      title: 'Upload Data Directly with Tidepool Uploader',\n      subtitle: 'Tidepool Uploader supports over 85 devices. Download Tidepool Uploader to get started.',\n      bannerImage: placeholderImage,\n      onClick: action('Get Uploader'),\n    },\n  ];\n\n  return (\n    <Flex sx={{ gap: 3, flexWrap: ['wrap', null, 'nowrap'] }}>\n      {map(cards, card => <Card key={card.title} {...card} />)}\n    </Flex>\n  );\n};"
         },
         {
           "id": "cards--horizontal-cards",
           "name": "Horizontal",
-          "snippet": "const HorizontalCards = () => {\n  const cards = [\n    {\n      title: 'Connect a Device Account',\n      subtitle: 'Does your patient use a Dexcom or twiist device? Automatically sync data from those devices with the patient\\'s permission.',\n      bannerImage: placeholderImage,\n      onClick: action('Connect a Device'),\n    },\n    {\n      title: 'Upload Data Directly with Tidepool Uploader',\n      subtitle: 'Tidepool Uploader supports over 85 devices. Download Tidepool Uploader to get started.',\n      bannerImage: placeholderImage,\n      onClick: action('Get Uploader'),\n    },\n  ];\n\n  return (\n    <Flex sx={{ flexDirection: 'column', gap: 3 }}>\n      {map(cards, card => <Card variant=\"containers.cardHorizontal\" {...card} />)}\n    </Flex>\n  );\n};"
+          "snippet": "const HorizontalCards = () => {\n  const cards = [\n    {\n      title: 'Connect a Device Account',\n      subtitle: 'Does your patient use a Dexcom or twiist device? Automatically sync data from those devices with the patient\\'s permission.',\n      bannerImage: placeholderImage,\n      onClick: action('Connect a Device'),\n    },\n    {\n      title: 'Upload Data Directly with Tidepool Uploader',\n      subtitle: 'Tidepool Uploader supports over 85 devices. Download Tidepool Uploader to get started.',\n      bannerImage: placeholderImage,\n      onClick: action('Get Uploader'),\n    },\n  ];\n\n  return (\n    <Flex sx={{ flexDirection: 'column', gap: 3 }}>\n      {map(cards, card => <Card key={card.title} variant=\"containers.cardHorizontal\" {...card} />)}\n    </Flex>\n  );\n};"
         }
       ],
       "import": "import { Box, Flex } from 'theme-ui';\nimport { Card } from '@tidepool/design-system';"
@@ -914,6 +942,17 @@
             },
             "required": false
           },
+          "getDisplayFormat": {
+            "defaultValue": {
+              "value": "() => 'MMM D, YYYY'",
+              "computed": false
+            },
+            "description": "",
+            "type": {
+              "name": "func"
+            },
+            "required": false
+          },
           "onDatesChange": {
             "defaultValue": {
               "value": "noop",
@@ -934,13 +973,6 @@
               "computed": true
             },
             "required": false
-          },
-          "getDisplayFormat": {
-            "description": "",
-            "type": {
-              "name": "func"
-            },
-            "required": true
           },
           "themeProps": {
             "description": "",
@@ -995,6 +1027,17 @@
         "actualName": "DeltaBar",
         "exportName": "DeltaBar",
         "props": {
+          "formatPercentage": {
+            "defaultValue": {
+              "value": "value => String(Math.round(value * 100))",
+              "computed": false
+            },
+            "description": "",
+            "type": {
+              "name": "func"
+            },
+            "required": false
+          },
           "delta": {
             "description": "",
             "type": {
@@ -1006,13 +1049,6 @@
             "description": "",
             "type": {
               "name": "number"
-            },
-            "required": true
-          },
-          "formatPercentage": {
-            "description": "",
-            "type": {
-              "name": "func"
             },
             "required": true
           }
@@ -1336,10 +1372,10 @@
             },
             "required": false
           },
-          "placeholder": {
+          "value": {
             "defaultValue": {
-              "value": "t('Select one or more')",
-              "computed": true
+              "value": "''",
+              "computed": false
             },
             "description": "",
             "type": {
@@ -1440,13 +1476,6 @@
             },
             "required": false
           },
-          "value": {
-            "description": "",
-            "type": {
-              "name": "string"
-            },
-            "required": false
-          },
           "options": {
             "description": "",
             "type": {
@@ -1466,6 +1495,13 @@
               }
             },
             "required": true
+          },
+          "placeholder": {
+            "description": "",
+            "type": {
+              "name": "string"
+            },
+            "required": false
           },
           "required": {
             "description": "",
@@ -1604,11 +1640,14 @@
             },
             "required": false
           },
-          "controlLabels": {
-            "defaultValue": {
-              "value": "{\n  first: t('First'),\n  last: t('Last'),\n  previous: t('Previous'),\n  next: t('Next'),\n}",
-              "computed": false
+          "id": {
+            "description": "",
+            "type": {
+              "name": "string"
             },
+            "required": true
+          },
+          "controlLabels": {
             "description": "",
             "type": {
               "name": "shape",
@@ -1632,13 +1671,6 @@
               }
             },
             "required": false
-          },
-          "id": {
-            "description": "",
-            "type": {
-              "name": "string"
-            },
-            "required": true
           }
         },
         "composes": [
@@ -1909,12 +1941,12 @@
         {
           "id": "popovers--filter-menu",
           "name": "FilterMenu",
-          "snippet": "const FilterMenu = () => {\n  const initialFilterText = 'Search by';\n\n  const [filterText, setFilterText] = useState(initialFilterText);\n  const [filterActive, setFilterActive] = useState(false);\n  const [selected, setSelected] = useState();\n\n  const popupState = usePopupState({\n    variant: 'popover',\n    popupId: 'demoPopover',\n  });\n\n  const radioOptions = [\n    { value: 'email', label: 'Email Address' },\n    { value: 'id', label: 'User ID' },\n    { value: 'clinic', label: 'Clinic' },\n  ];\n\n  const handleSubmit = () => {\n    popupState.close();\n    setFilterActive(!!selected);\n    let newFilterText = initialFilterText;\n    if (selected) newFilterText += `: ${find(radioOptions, { value: selected }).label}`;\n    setFilterText(newFilterText);\n  };\n\n  const handleClear = () => {\n    popupState.close();\n    setFilterActive(false);\n    setSelected();\n    setFilterText(initialFilterText);\n  };\n\n  const handleFilterChange = (event) => {\n    setSelected(event.target.value);\n  };\n\n  return (\n    <React.Fragment>\n      <Button\n        variant=\"filter\"\n        active={filterActive}\n        {...bindTrigger(popupState)}\n        icon={KeyboardArrowDownRoundedIcon}\n        iconLabel=\"Search By\"\n      >\n        {filterText}\n      </Button>\n\n      <Popover width=\"15em\" {...bindPopover(popupState)}>\n        <DialogContent px={2} py={3} dividers>\n          <RadioGroup\n            id=\"my-filters-group\"\n            name=\"my-filters\"\n            options={radioOptions}\n            value={selected}\n            onChange={handleFilterChange}\n            variant=\"vertical\"\n          />\n        </DialogContent>\n        <DialogActions sx={{ justifyContent: 'flex-end' }} p={1}>\n          <Button sx={{ fontSize: 0 }} variant=\"textSecondary\" onClick={handleClear}>\n            Clear\n          </Button>\n          <Button sx={{ fontSize: 0 }} variant=\"textPrimary\" onClick={handleSubmit}>\n            Apply\n          </Button>\n        </DialogActions>\n      </Popover>\n    </React.Fragment>\n  );\n};"
+          "snippet": "const FilterMenu = () => {\n  const initialFilterText = 'Search by';\n\n  const [filterText, setFilterText] = useState(initialFilterText);\n  const [filterActive, setFilterActive] = useState(false);\n  const [selected, setSelected] = useState();\n\n  const popupState = usePopupState({\n    variant: 'popover',\n    popupId: 'demoPopover',\n  });\n\n  const radioOptions = [\n    { value: 'email', label: 'Email Address' },\n    { value: 'id', label: 'User ID' },\n    { value: 'clinic', label: 'Clinic' },\n  ];\n\n  const handleSubmit = () => {\n    popupState.close();\n    setFilterActive(!!selected);\n    let newFilterText = initialFilterText;\n    if (selected) newFilterText += `: ${find(radioOptions, { value: selected }).label}`;\n    setFilterText(newFilterText);\n  };\n\n  const handleClear = () => {\n    popupState.close();\n    setFilterActive(false);\n    setSelected();\n    setFilterText(initialFilterText);\n  };\n\n  const handleFilterChange = (event) => {\n    setSelected(event.target.value);\n  };\n\n  return (\n    <React.Fragment>\n      <Button\n        variant=\"filter\"\n        selected={filterActive}\n        {...bindTrigger(popupState)}\n        icon={KeyboardArrowDownRoundedIcon}\n        iconLabel=\"Search By\"\n      >\n        {filterText}\n      </Button>\n\n      <Popover width=\"15em\" {...bindPopover(popupState)}>\n        <DialogContent px={2} py={3} dividers>\n          <RadioGroup\n            id=\"my-filters-group\"\n            name=\"my-filters\"\n            options={radioOptions}\n            value={selected}\n            onChange={handleFilterChange}\n            variant=\"vertical\"\n          />\n        </DialogContent>\n        <DialogActions sx={{ justifyContent: 'flex-end' }} p={1}>\n          <Button sx={{ fontSize: 0 }} variant=\"textSecondary\" onClick={handleClear}>\n            Clear\n          </Button>\n          <Button sx={{ fontSize: 0 }} variant=\"textPrimary\" onClick={handleSubmit}>\n            Apply\n          </Button>\n        </DialogActions>\n      </Popover>\n    </React.Fragment>\n  );\n};"
         },
         {
           "id": "popovers--jump-menu",
           "name": "JumpMenu",
-          "snippet": "const JumpMenu = () => {\n  const popupState = usePopupState({\n    variant: 'popover',\n    popupId: 'jumpMenu',\n  });\n\n  const menuOptions = [\n    { id: null, label: 'Private Workspace' },\n    { id: 'clinicXYZ', label: \"XYZ Health's Workspace\" },\n  ];\n\n  const [selected, setSelected] = useState(menuOptions[0]);\n  const [filterText, setFilterText] = useState(selected.label);\n\n  const handleSelect = (option) => {\n    setSelected(option);\n    setFilterText(option.label);\n    popupState.close();\n  };\n\n  return (\n    <Flex width=\"400px\" sx={{ justifyContent: 'center' }}>\n      <Button\n        variant=\"textPrimary\"\n        sx={{ color: 'text.primary', fontSize: 2 }}\n        {...bindTrigger(popupState)}\n        icon={KeyboardArrowDownRoundedIcon}\n        iconLabel=\"Search By\"\n      >\n        {filterText}\n      </Button>\n\n      <Popover\n        width=\"15em\"\n        anchorOrigin={{\n          vertical: 'bottom',\n          horizontal: 'center',\n        }}\n        transformOrigin={{\n          vertical: 'top',\n          horizontal: 'center',\n        }}\n        {...bindPopover(popupState)}\n      >\n        <Box py={2}>\n          {map(menuOptions, (option, key) => (\n            <Button\n              variant=\"textPrimary\"\n              py={2}\n              px={3}\n              sx={{\n                justifyContent: 'space-between',\n                color: 'text.primary',\n                width: '100%',\n                fontSize: 2,\n              }}\n              key={key}\n              icon={option.id === selected.id ? CheckRoundedIcon : null}\n              onClick={() => handleSelect(option)}\n            >\n              {option.label}\n            </Button>\n          ))}\n        </Box>\n      </Popover>\n    </Flex>\n  );\n};"
+          "snippet": "const JumpMenu = () => {\n  const popupState = usePopupState({\n    variant: 'popover',\n    popupId: 'jumpMenu',\n  });\n\n  const menuOptions = [\n    { id: null, label: 'Private Workspace' },\n    { id: 'clinicXYZ', label: \"XYZ Health's Workspace\" },\n  ];\n\n  const [selected, setSelected] = useState(menuOptions[0]);\n  const [filterText, setFilterText] = useState(selected.label);\n\n  const handleSelect = (option) => {\n    setSelected(option);\n    setFilterText(option.label);\n    popupState.close();\n  };\n\n  return (\n    <Flex width=\"400px\" sx={{ justifyContent: 'center' }}>\n      <Button\n        variant=\"textPrimary\"\n        sx={{ color: 'text.primary', fontSize: 2 }}\n        {...bindTrigger(popupState)}\n        icon={KeyboardArrowDownRoundedIcon}\n        iconLabel=\"Search By\"\n      >\n        {filterText}\n      </Button>\n\n      <Popover\n        width=\"15em\"\n        anchorOrigin={{\n          vertical: 'bottom',\n          horizontal: 'center',\n        }}\n        transformOrigin={{\n          vertical: 'top',\n          horizontal: 'center',\n        }}\n        {...bindPopover(popupState)}\n      >\n        <Box py={2}>\n          {map(menuOptions, (option, key) => (\n            <Button\n              variant=\"textPrimary\"\n              py={2}\n              px={3}\n              sx={{\n                justifyContent: 'space-between',\n                color: 'text.primary',\n                width: '100%',\n                fontSize: 2,\n              }}\n              key={key}\n              icon={option.id === selected.id ? CheckRoundedIcon : null}\n              iconLabel=\"Selected\"\n              onClick={() => handleSelect(option)}\n            >\n              {option.label}\n            </Button>\n          ))}\n        </Box>\n      </Popover>\n    </Flex>\n  );\n};"
         },
         {
           "id": "popovers--action-list",
@@ -2603,7 +2635,7 @@
         {
           "id": "slideshows--slide-shows",
           "name": "Default",
-          "snippet": "const SlideShows = ({ axis }) => (\n  <SlideShow\n    axis={axis}\n    items={items}\n    renderItem={({ item, index, isSnapPoint }) => (\n      <SlideShowItem\n        key={index}\n        id={item.id}\n        isSnapPoint={isSnapPoint}\n        image={item.image}\n        imageAlt={item.imageAlt}\n        title={item.title}\n        content={item.content}\n      />\n    )}\n  />\n);"
+          "snippet": "const SlideShows = ({ axis }) => (\n  <SlideShow\n    axis={axis}\n    label=\"Data sharing questions\"\n    items={items}\n    renderItem={({ item, index, isSnapPoint }) => (\n      <SlideShowItem\n        key={index}\n        id={item.id}\n        isSnapPoint={isSnapPoint}\n        image={item.image}\n        imageAlt={item.imageAlt}\n        title={item.title}\n        content={item.content}\n      />\n    )}\n  />\n);"
         }
       ],
       "import": "import { Box } from 'theme-ui';\nimport { SlideShow, SlideShowItem } from '@tidepool/design-system';"
@@ -2621,28 +2653,6 @@
         "actualName": "Stepper",
         "exportName": "Stepper",
         "props": {
-          "backText": {
-            "defaultValue": {
-              "value": "t('Back')",
-              "computed": true
-            },
-            "description": "",
-            "type": {
-              "name": "string"
-            },
-            "required": false
-          },
-          "completeText": {
-            "defaultValue": {
-              "value": "t('Continue')",
-              "computed": true
-            },
-            "description": "",
-            "type": {
-              "name": "string"
-            },
-            "required": false
-          },
           "disableDefaultStepHandlers": {
             "defaultValue": {
               "value": "false",
@@ -2651,55 +2661,6 @@
             "description": "",
             "type": {
               "name": "bool"
-            },
-            "required": false
-          },
-          "history": {
-            "defaultValue": {
-              "value": "window.history",
-              "computed": true
-            },
-            "description": "",
-            "type": {
-              "name": "shape",
-              "value": {
-                "pushState": {
-                  "name": "func",
-                  "required": true
-                }
-              }
-            },
-            "required": false
-          },
-          "location": {
-            "defaultValue": {
-              "value": "window.location",
-              "computed": true
-            },
-            "description": "",
-            "type": {
-              "name": "shape",
-              "value": {
-                "pathname": {
-                  "name": "string",
-                  "required": false
-                },
-                "search": {
-                  "name": "string",
-                  "required": false
-                }
-              }
-            },
-            "required": false
-          },
-          "skipText": {
-            "defaultValue": {
-              "value": "t('Skip')",
-              "computed": true
-            },
-            "description": "",
-            "type": {
-              "name": "string"
             },
             "required": false
           },
@@ -2782,6 +2743,33 @@
             },
             "required": false
           },
+          "backText": {
+            "description": "",
+            "type": {
+              "name": "string"
+            },
+            "required": false
+          },
+          "completeText": {
+            "description": "",
+            "type": {
+              "name": "string"
+            },
+            "required": false
+          },
+          "history": {
+            "description": "",
+            "type": {
+              "name": "shape",
+              "value": {
+                "pushState": {
+                  "name": "func",
+                  "required": true
+                }
+              }
+            },
+            "required": false
+          },
           "id": {
             "description": "",
             "type": {
@@ -2789,10 +2777,34 @@
             },
             "required": true
           },
+          "location": {
+            "description": "",
+            "type": {
+              "name": "shape",
+              "value": {
+                "pathname": {
+                  "name": "string",
+                  "required": false
+                },
+                "search": {
+                  "name": "string",
+                  "required": false
+                }
+              }
+            },
+            "required": false
+          },
           "onStepChange": {
             "description": "",
             "type": {
               "name": "func"
+            },
+            "required": false
+          },
+          "skipText": {
+            "description": "",
+            "type": {
+              "name": "string"
             },
             "required": false
           },
@@ -2826,7 +2838,7 @@
         {
           "id": "stepper--stepper-story",
           "name": "Stepper Group",
-          "snippet": "const StepperStory = ({ orientation, background, disableDefaultStepHandlers }) => {\n  const [profileValid, setProfileValid] = React.useState(false);\n  const [prescriptionReviewed, setPrescriptionReviewed] = React.useState(false);\n  const handleCheckProfile = (e) => setProfileValid(e.target.checked);\n  const handleCheckReview = (e) => setPrescriptionReviewed(e.target.checked);\n\n  const initialAsyncState = () => ({ pending: false, complete: false });\n  const [profileAsyncState, setProfileAsyncState] = React.useState(initialAsyncState());\n  const [finalAsyncState, setFinalAsyncState] = React.useState(initialAsyncState());\n\n  const renderStepContent = (text) => <Box>{text}</Box>;\n\n  const renderStepConfirmation = (name, label, checked, onChange) => (\n    <Checkbox checked={checked} name={name} label={label} onChange={onChange} required />\n  );\n\n  const steps = [\n    {\n      label: 'Create Patient Account',\n      onComplete: action('Patient Account Created'),\n      subSteps: [\n        {\n          label: 'Step One',\n          onComplete: action('Account Step One Complete'),\n          panelContent: renderStepContent('Patient Account Step One'),\n        },\n        {\n          label: 'Step Two',\n          onComplete: action('Account Step Two Complete'),\n          panelContent: renderStepContent('Patient Account Step Two'),\n        },\n        {\n          label: 'Step Three',\n          onComplete: action('Account Step Three Complete'),\n          panelContent: renderStepContent('Patient Account Step Three'),\n        },\n      ],\n    },\n    {\n      label: 'Complete Patient Profile',\n      onComplete: action('Patient Profile Uploaded'),\n      optional: true,\n      subSteps: [\n        {\n          label: 'Step One',\n          onComplete: action('Profile Step One Complete'),\n          panelContent: renderStepContent('Patient Profile Step One'),\n        },\n        {\n          label: 'Step Two',\n          onComplete: action('Profile Step Two Complete'),\n          backText: 'Back to Profile Step One',\n          panelContent: renderStepContent('Patient Profile Step Two'),\n        },\n        {\n          label: 'Step Three',\n          onComplete: async () => {\n            setProfileAsyncState({ pending: true, complete: false });\n            await sleep(2000);\n            setProfileAsyncState({ pending: false, complete: true });\n          },\n          disableComplete: !profileValid,\n          completeText: profileValid ? 'Good to Go!' : 'Not yet...',\n          asyncState: profileAsyncState,\n          backText: 'Back to Profile Step Two',\n          panelContent: renderStepConfirmation(\n            'profile-checkbox',\n            'The profile details are correct',\n            profileValid,\n            handleCheckProfile\n          ),\n        },\n      ],\n    },\n    {\n      label: 'Enter Therapy Settings',\n      onComplete: action('Therapy Settings Completed'),\n      completeText: 'Review Prescription',\n      panelContent: renderStepContent('Therapy Settings Form'),\n    },\n    {\n      label: 'Review and Send Prescription',\n      onComplete: async () => {\n        setFinalAsyncState({ pending: true, complete: false });\n        await sleep(2000);\n        setFinalAsyncState({ pending: false, complete: true });\n      },\n      disableComplete: !prescriptionReviewed || finalAsyncState.complete,\n      asyncState: finalAsyncState,\n      completed: finalAsyncState.complete,\n      completeText: 'Send Prescription',\n      panelContent: renderStepConfirmation(\n        'review-checkbox',\n        'The prescription details are correct',\n        prescriptionReviewed,\n        handleCheckReview\n      ),\n    },\n  ];\n\n  const props = {\n    steps,\n    variant: orientation,\n    disableDefaultStepHandlers,\n    'aria-label': 'My Stepper',\n    id: 'my-stepper',\n    history: window.top.history,\n    location: window.top.location,\n    onStepChange: (...args) => {\n      setPrescriptionReviewed(false);\n      setFinalAsyncState(initialAsyncState());\n      action('On Step')(args[0]);\n    },\n    themeProps: {\n      wrapper: {\n        margin: 2,\n        padding: 2,\n        sx: {\n          border: '1px solid #eee',\n        },\n      },\n      panel: {\n        padding: 3,\n        minHeight: '20em',\n      },\n      steps: {\n        backgroundColor: background,\n      },\n    },\n  };\n\n  return <Stepper {...props} />;\n};"
+          "snippet": "const StepperStory = ({ orientation, background, disableDefaultStepHandlers }) => {\n  const [profileValid, setProfileValid] = React.useState(false);\n  const [prescriptionReviewed, setPrescriptionReviewed] = React.useState(false);\n  const handleCheckProfile = (e) => setProfileValid(e.target.checked);\n  const handleCheckReview = (e) => setPrescriptionReviewed(e.target.checked);\n\n  const initialAsyncState = () => ({ pending: false, complete: false });\n  const [profileAsyncState, setProfileAsyncState] = React.useState(initialAsyncState());\n  const [finalAsyncState, setFinalAsyncState] = React.useState(initialAsyncState());\n\n  const renderStepContent = (text) => <Box>{text}</Box>;\n\n  const renderStepConfirmation = (name, label, checked, onChange) => (\n    <Checkbox checked={checked} name={name} label={label} onChange={onChange} required />\n  );\n\n  const steps = [\n    {\n      label: 'Create Patient Account',\n      onComplete: action('Patient Account Created'),\n      subSteps: [\n        {\n          label: 'Step One',\n          onComplete: action('Account Step One Complete'),\n          panelContent: renderStepContent('Patient Account Step One'),\n        },\n        {\n          label: 'Step Two',\n          onComplete: action('Account Step Two Complete'),\n          panelContent: renderStepContent('Patient Account Step Two'),\n        },\n        {\n          label: 'Step Three',\n          onComplete: action('Account Step Three Complete'),\n          panelContent: renderStepContent('Patient Account Step Three'),\n        },\n      ],\n    },\n    {\n      label: 'Complete Patient Profile',\n      onComplete: action('Patient Profile Uploaded'),\n      optional: true,\n      subSteps: [\n        {\n          label: 'Step One',\n          onComplete: action('Profile Step One Complete'),\n          panelContent: renderStepContent('Patient Profile Step One'),\n        },\n        {\n          label: 'Step Two',\n          onComplete: action('Profile Step Two Complete'),\n          backText: 'Back to Profile Step One',\n          panelContent: renderStepContent('Patient Profile Step Two'),\n        },\n        {\n          label: 'Step Three',\n          onComplete: async () => {\n            setProfileAsyncState({ pending: true, complete: false });\n            await sleep(2000);\n            setProfileAsyncState({ pending: false, complete: true });\n          },\n          disableComplete: !profileValid,\n          completeText: profileValid ? 'Good to Go!' : 'Not yet...',\n          asyncState: profileAsyncState,\n          backText: 'Back to Profile Step Two',\n          panelContent: renderStepConfirmation(\n            'profile-checkbox',\n            'The profile details are correct',\n            profileValid,\n            handleCheckProfile\n          ),\n        },\n      ],\n    },\n    {\n      label: 'Enter Therapy Settings',\n      onComplete: action('Therapy Settings Completed'),\n      completeText: 'Review Prescription',\n      panelContent: renderStepContent('Therapy Settings Form'),\n    },\n    {\n      label: 'Review and Send Prescription',\n      onComplete: async () => {\n        setFinalAsyncState({ pending: true, complete: false });\n        await sleep(2000);\n        setFinalAsyncState({ pending: false, complete: true });\n      },\n      disableComplete: !prescriptionReviewed || finalAsyncState.complete,\n      asyncState: finalAsyncState,\n      completed: finalAsyncState.complete,\n      completeText: 'Send Prescription',\n      panelContent: renderStepConfirmation(\n        'review-checkbox',\n        'The prescription details are correct',\n        prescriptionReviewed,\n        handleCheckReview\n      ),\n    },\n  ];\n\n  const props = {\n    steps,\n    variant: orientation,\n    disableDefaultStepHandlers,\n    'aria-label': 'My Stepper',\n    id: 'my-stepper',\n    history: window.top.history,\n    location: window.top.location,\n    onStepChange: (...args) => {\n      setPrescriptionReviewed(false);\n      setFinalAsyncState(initialAsyncState());\n      action('On Step')(args[0]);\n    },\n    themeProps: {\n      wrapper: {\n        margin: 2,\n        padding: 2,\n        sx: {\n          border: '1px solid #eee',\n        },\n      },\n      panel: {\n        padding: 3,\n      },\n      steps: {\n        backgroundColor: background,\n      },\n    },\n  };\n\n  return <Stepper {...props} />;\n};"
         }
       ],
       "import": "import { Box } from 'theme-ui';\nimport { Checkbox, Stepper } from '@tidepool/design-system';"
@@ -2838,13 +2850,13 @@
       "jsDocTags": {},
       "error": {
         "name": "No component found",
-        "message": "We could not detect the component from your story file. Specify meta.component.\n  10 | /* eslint-disable max-len */\n  11 |\n> 12 | export default {\n     | ^\n  13 |   title: 'Tabs',\n  14 |   args: {\n  15 |     tab1Disabled: false,\n\n./src/components/TabGroup/TabGroup.stories.js:\nimport React from 'react';\n\nimport { Box } from 'theme-ui';\nimport MoreHorizRoundedIcon from '@material-ui/icons/MoreHorizRounded';\nimport NotificationsRoundedIcon from '@material-ui/icons/NotificationsRounded';\n\nimport TabGroup from './TabGroup';\nimport Icon from '../Icon/Icon';\n\n/* eslint-disable max-len */\n\nexport default {\n  title: 'Tabs',\n  args: {\n    tab1Disabled: false,\n    tab2Disabled: false,\n    tab3Disabled: false,\n    orientation: 'horizontal',\n    background: 'transparent',\n  },\n  argTypes: {\n    tab1Disabled: { name: 'Tab 1 Disabled', control: 'boolean' },\n    tab2Disabled: { name: 'Tab 2 Disabled', control: 'boolean' },\n    tab3Disabled: { name: 'Tab 3 Disabled', control: 'boolean' },\n    orientation: {\n      name: 'Tabs Orientation',\n      control: { type: 'inline-radio', labels: { horizontal: 'Horizontal', vertical: 'Vertical' } },\n      options: ['horizontal', 'vertical'],\n    },\n    background: {\n      name: 'Tabs Background',\n      control: { type: 'inline-radio', labels: { transparent: 'None', lightGrey: 'Light Grey' } },\n      options: ['transparent', 'lightGrey'],\n    },\n  },\n};\n\nexport const TabGroupStory = {\n  render: ({ tab1Disabled, tab2Disabled, tab3Disabled, orientation, background }) => {\n    const [selected, setSelected] = React.useState(0);\n\n    const handleChange = (event, newValue) => {\n      setSelected(newValue);\n    };\n\n    const props = {\n      tabs: [\n        {\n          label: 'One',\n          disabled: tab1Disabled,\n        },\n        {\n          icon: <Icon label=\"notifications\" icon={NotificationsRoundedIcon} />,\n          disabled: tab2Disabled,\n        },\n        {\n          icon: <Icon label=\"more\" icon={MoreHorizRoundedIcon} />,\n          label: 'Three',\n          disabled: tab3Disabled,\n        },\n        {\n          label: 'Four',\n        },\n        {\n          label: 'Five',\n        },\n        {\n          label: 'Six',\n        },\n      ],\n      variant: orientation,\n      'aria-label': 'My Tab Group',\n      id: 'my-tab-group',\n      onChange: handleChange,\n      value: selected,\n      themeProps: {\n        wrapper: {\n          margin: 2,\n          sx: {\n            border: '1px solid #eee',\n          },\n        },\n        panel: {\n          padding: 3,\n          minHeight: '20em',\n        },\n        tabs: {\n          backgroundColor: background,\n        },\n      },\n    };\n\n    return (\n      <TabGroup {...props}>\n        <Box>Content 1</Box>\n        <Box>Content 2</Box>\n        <Box>Content 3</Box>\n        <Box>Content 4</Box>\n        <Box>Content 5</Box>\n        <Box>Content 6</Box>\n      </TabGroup>\n    );\n  },\n\n  name: 'Tab Group',\n\n  parameters: {\n    design: {\n      type: 'figma',\n      url: 'https://www.figma.com/file/iuXkrpuLTXExSnuPJE3Jtn/Tidepool-Design-System---Sprint-1?node-id=51%3A131',\n    },\n  },\n};\n"
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  10 | /* eslint-disable max-len */\n  11 |\n> 12 | export default {\n     | ^\n  13 |   title: 'Tabs',\n  14 |   args: {\n  15 |     tab1Disabled: false,\n\n./src/components/TabGroup/TabGroup.stories.js:\nimport React from 'react';\n\nimport { Box } from 'theme-ui';\nimport MoreHorizRoundedIcon from '@material-ui/icons/MoreHorizRounded';\nimport NotificationsRoundedIcon from '@material-ui/icons/NotificationsRounded';\n\nimport TabGroup from './TabGroup';\nimport Icon from '../Icon/Icon';\n\n/* eslint-disable max-len */\n\nexport default {\n  title: 'Tabs',\n  args: {\n    tab1Disabled: false,\n    tab2Disabled: false,\n    tab3Disabled: false,\n    orientation: 'horizontal',\n    background: 'transparent',\n  },\n  argTypes: {\n    tab1Disabled: { name: 'Tab 1 Disabled', control: 'boolean' },\n    tab2Disabled: { name: 'Tab 2 Disabled', control: 'boolean' },\n    tab3Disabled: { name: 'Tab 3 Disabled', control: 'boolean' },\n    orientation: {\n      name: 'Tabs Orientation',\n      control: { type: 'inline-radio', labels: { horizontal: 'Horizontal', vertical: 'Vertical' } },\n      options: ['horizontal', 'vertical'],\n    },\n    background: {\n      name: 'Tabs Background',\n      control: { type: 'inline-radio', labels: { transparent: 'None', lightGrey: 'Light Grey' } },\n      options: ['transparent', 'lightGrey'],\n    },\n  },\n};\n\nexport const TabGroupStory = {\n  render: ({ tab1Disabled, tab2Disabled, tab3Disabled, orientation, background }) => {\n    const [selected, setSelected] = React.useState(0);\n\n    const handleChange = (event, newValue) => {\n      setSelected(newValue);\n    };\n\n    const props = {\n      tabs: [\n        {\n          label: 'One',\n          disabled: tab1Disabled,\n        },\n        {\n          icon: <Icon label=\"notifications\" icon={NotificationsRoundedIcon} />,\n          disabled: tab2Disabled,\n        },\n        {\n          icon: <Icon label=\"more\" icon={MoreHorizRoundedIcon} />,\n          label: 'Three',\n          disabled: tab3Disabled,\n        },\n        {\n          label: 'Four',\n        },\n        {\n          label: 'Five',\n        },\n        {\n          label: 'Six',\n        },\n      ],\n      variant: orientation,\n      'aria-label': 'My Tab Group',\n      id: 'my-tab-group',\n      onChange: handleChange,\n      value: selected,\n      themeProps: {\n        wrapper: {\n          margin: 2,\n          sx: {\n            border: '1px solid #eee',\n          },\n        },\n        panel: {\n          padding: 3,\n        },\n        tabs: {\n          backgroundColor: background,\n        },\n      },\n    };\n\n    return (\n      <TabGroup {...props}>\n        <Box>Content 1</Box>\n        <Box>Content 2</Box>\n        <Box>Content 3</Box>\n        <Box>Content 4</Box>\n        <Box>Content 5</Box>\n        <Box>Content 6</Box>\n      </TabGroup>\n    );\n  },\n\n  name: 'Tab Group',\n\n  parameters: {\n    design: {\n      type: 'figma',\n      url: 'https://www.figma.com/file/iuXkrpuLTXExSnuPJE3Jtn/Tidepool-Design-System---Sprint-1?node-id=51%3A131',\n    },\n  },\n};\n"
       },
       "stories": [
         {
           "id": "tabs--tab-group-story",
           "name": "Tab Group",
-          "snippet": "const TabGroupStory = ({ tab1Disabled, tab2Disabled, tab3Disabled, orientation, background }) => {\n  const [selected, setSelected] = React.useState(0);\n\n  const handleChange = (event, newValue) => {\n    setSelected(newValue);\n  };\n\n  const props = {\n    tabs: [\n      {\n        label: 'One',\n        disabled: tab1Disabled,\n      },\n      {\n        icon: <Icon label=\"notifications\" icon={NotificationsRoundedIcon} />,\n        disabled: tab2Disabled,\n      },\n      {\n        icon: <Icon label=\"more\" icon={MoreHorizRoundedIcon} />,\n        label: 'Three',\n        disabled: tab3Disabled,\n      },\n      {\n        label: 'Four',\n      },\n      {\n        label: 'Five',\n      },\n      {\n        label: 'Six',\n      },\n    ],\n    variant: orientation,\n    'aria-label': 'My Tab Group',\n    id: 'my-tab-group',\n    onChange: handleChange,\n    value: selected,\n    themeProps: {\n      wrapper: {\n        margin: 2,\n        sx: {\n          border: '1px solid #eee',\n        },\n      },\n      panel: {\n        padding: 3,\n        minHeight: '20em',\n      },\n      tabs: {\n        backgroundColor: background,\n      },\n    },\n  };\n\n  return (\n    <TabGroup {...props}>\n      <Box>Content 1</Box>\n      <Box>Content 2</Box>\n      <Box>Content 3</Box>\n      <Box>Content 4</Box>\n      <Box>Content 5</Box>\n      <Box>Content 6</Box>\n    </TabGroup>\n  );\n};"
+          "snippet": "const TabGroupStory = ({ tab1Disabled, tab2Disabled, tab3Disabled, orientation, background }) => {\n  const [selected, setSelected] = React.useState(0);\n\n  const handleChange = (event, newValue) => {\n    setSelected(newValue);\n  };\n\n  const props = {\n    tabs: [\n      {\n        label: 'One',\n        disabled: tab1Disabled,\n      },\n      {\n        icon: <Icon label=\"notifications\" icon={NotificationsRoundedIcon} />,\n        disabled: tab2Disabled,\n      },\n      {\n        icon: <Icon label=\"more\" icon={MoreHorizRoundedIcon} />,\n        label: 'Three',\n        disabled: tab3Disabled,\n      },\n      {\n        label: 'Four',\n      },\n      {\n        label: 'Five',\n      },\n      {\n        label: 'Six',\n      },\n    ],\n    variant: orientation,\n    'aria-label': 'My Tab Group',\n    id: 'my-tab-group',\n    onChange: handleChange,\n    value: selected,\n    themeProps: {\n      wrapper: {\n        margin: 2,\n        sx: {\n          border: '1px solid #eee',\n        },\n      },\n      panel: {\n        padding: 3,\n      },\n      tabs: {\n        backgroundColor: background,\n      },\n    },\n  };\n\n  return (\n    <TabGroup {...props}>\n      <Box>Content 1</Box>\n      <Box>Content 2</Box>\n      <Box>Content 3</Box>\n      <Box>Content 4</Box>\n      <Box>Content 5</Box>\n      <Box>Content 6</Box>\n    </TabGroup>\n  );\n};"
         }
       ],
       "import": "import { Box } from 'theme-ui';\nimport { Icon, TabGroup } from '@tidepool/design-system';"
@@ -2862,17 +2874,6 @@
         "actualName": "Table",
         "exportName": "Table",
         "props": {
-          "emptyText": {
-            "defaultValue": {
-              "value": "t('There are no results to show.')",
-              "computed": true
-            },
-            "description": "",
-            "type": {
-              "name": "string"
-            },
-            "required": false
-          },
           "order": {
             "defaultValue": {
               "value": "'asc'",
@@ -2891,6 +2892,17 @@
                   "computed": false
                 }
               ]
+            },
+            "required": false
+          },
+          "page": {
+            "defaultValue": {
+              "value": "1",
+              "computed": false
+            },
+            "description": "",
+            "type": {
+              "name": "number"
             },
             "required": false
           },
@@ -3045,6 +3057,13 @@
             },
             "required": true
           },
+          "emptyText": {
+            "description": "",
+            "type": {
+              "name": "string"
+            },
+            "required": false
+          },
           "emptyContentNode": {
             "description": "",
             "type": {
@@ -3132,12 +3151,12 @@
         {
           "id": "tables--simple",
           "name": "Simple",
-          "snippet": "const Simple = ({ stickyHeader, rowHover, variant, background }) => {\n  const [searchText, setSearchText] = useState();\n\n  function handleSearchChange(event) {\n    setSearchText(event.target.value);\n  }\n\n  return (\n    <React.Fragment>\n      <Flex my={3} sx={{ justifyContent: 'flex-end', flexGrow: 1 }}>\n        <TextInput\n          themeProps={{\n            width: 'auto',\n            minWidth: '250px',\n          }}\n          placeholder=\"enter search text\"\n          icon={SearchIcon}\n          label=\"Search clinicians\"\n          name=\"search\"\n          onChange={handleSearchChange}\n          variant=\"condensed\"\n        />\n      </Flex>\n      <Table\n        label=\"Sample clinician list\"\n        id=\"my-table\"\n        stickyHeader={stickyHeader}\n        rowHover={rowHover}\n        variant={variant}\n        data={data}\n        columns={columns}\n        bg={background}\n        searchText={searchText}\n        orderBy=\"patient.name\"\n        order=\"asc\"\n      />\n    </React.Fragment>\n  );\n};"
+          "snippet": "const Simple = ({ stickyHeader, rowHover, variant, background }) => {\n  const [searchText, setSearchText] = useState();\n\n  function handleSearchChange(event) {\n    setSearchText(event.target.value);\n  }\n\n  return (\n    <React.Fragment>\n      <Flex my={3} sx={{ justifyContent: 'flex-end', flexGrow: 1 }}>\n        <TextInput\n          themeProps={{\n            width: 'auto',\n          }}\n          placeholder=\"enter search text\"\n          icon={SearchIcon}\n          label=\"Search clinicians\"\n          name=\"search\"\n          onChange={handleSearchChange}\n          variant=\"condensed\"\n        />\n      </Flex>\n      <Table\n        label=\"Sample clinician list\"\n        id=\"my-table\"\n        stickyHeader={stickyHeader}\n        rowHover={rowHover}\n        variant={variant}\n        data={data}\n        columns={columns}\n        bg={background}\n        searchText={searchText}\n        orderBy=\"patient.name\"\n        order=\"asc\"\n      />\n    </React.Fragment>\n  );\n};"
         },
         {
           "id": "tables--paged",
           "name": "Paged",
-          "snippet": "const Paged = ({ stickyHeader, rowHover, variant, background }) => {\n  const [searchText, setSearchText] = useState();\n  const [rowsPerPage, setRowsPerPage] = React.useState(3);\n\n  function handleSearchChange(event) {\n    setSearchText(event.target.value);\n  }\n\n  const handleRowsPerPageChange = (event) => {\n    setRowsPerPage(+event.target.value);\n  };\n\n  const rowsPerPageOptions = [\n    { value: 3, label: '3' },\n    { value: 5, label: '5' },\n    { value: 10, label: '10' },\n    { value: 15, label: '15' },\n  ];\n\n  return (\n    <React.Fragment>\n      <Flex my={3} sx={{ justifyContent: 'flex-end', flexGrow: 1 }}>\n        <Select\n          themeProps={{\n            mr: 3,\n            width: 'auto',\n          }}\n          label=\"Rows per Page\"\n          name=\"row-count-select\"\n          options={rowsPerPageOptions}\n          value={rowsPerPage}\n          onChange={handleRowsPerPageChange}\n          variant=\"condensed\"\n        />\n        <TextInput\n          themeProps={{\n            width: 'auto',\n            minWidth: '250px',\n          }}\n          placeholder=\"enter search text\"\n          icon={SearchIcon}\n          label=\"Search clinicians\"\n          name=\"search\"\n          onChange={handleSearchChange}\n          variant=\"condensed\"\n        />\n      </Flex>\n      <Table\n        label=\"Sample clinician list\"\n        id=\"my-table\"\n        stickyHeader={stickyHeader}\n        rowHover={rowHover}\n        variant={variant}\n        data={data}\n        columns={columns}\n        bg={background}\n        searchText={searchText}\n        rowsPerPage={rowsPerPage}\n        orderBy=\"patient.name\"\n        order=\"asc\"\n        pagination\n      />\n    </React.Fragment>\n  );\n};"
+          "snippet": "const Paged = ({ stickyHeader, rowHover, variant, background }) => {\n  const [searchText, setSearchText] = useState();\n  const [rowsPerPage, setRowsPerPage] = React.useState(3);\n\n  function handleSearchChange(event) {\n    setSearchText(event.target.value);\n  }\n\n  const handleRowsPerPageChange = (event) => {\n    setRowsPerPage(+event.target.value);\n  };\n\n  const rowsPerPageOptions = [\n    { value: '3', label: '3' },\n    { value: '5', label: '5' },\n    { value: '10', label: '10' },\n    { value: '15', label: '15' },\n  ];\n\n  return (\n    <React.Fragment>\n      <Flex my={3} sx={{ justifyContent: 'flex-end', flexGrow: 1 }}>\n        <Select\n          themeProps={{\n            mr: 3,\n            width: 'auto',\n          }}\n          label=\"Rows per Page\"\n          name=\"row-count-select\"\n          options={rowsPerPageOptions}\n          value={String(rowsPerPage)}\n          onChange={handleRowsPerPageChange}\n          variant=\"condensed\"\n        />\n        <TextInput\n          themeProps={{\n            width: 'auto',\n          }}\n          placeholder=\"enter search text\"\n          icon={SearchIcon}\n          label=\"Search clinicians\"\n          name=\"search\"\n          onChange={handleSearchChange}\n          variant=\"condensed\"\n        />\n      </Flex>\n      <Table\n        label=\"Sample clinician list\"\n        id=\"my-table\"\n        stickyHeader={stickyHeader}\n        rowHover={rowHover}\n        variant={variant}\n        data={data}\n        columns={columns}\n        bg={background}\n        searchText={searchText}\n        rowsPerPage={rowsPerPage}\n        orderBy=\"patient.name\"\n        order=\"asc\"\n        pagination\n      />\n    </React.Fragment>\n  );\n};"
         }
       ],
       "import": "import { Avatar, Button, Icon, Select, Table, TextInput } from '@tidepool/design-system';\nimport { Box, Flex, Text } from 'theme-ui';\nimport React from 'react';"
@@ -3588,13 +3607,13 @@
       "jsDocTags": {},
       "error": {
         "name": "No component found",
-        "message": "We could not detect the component from your story file. Specify meta.component.\n  2 | import { Switch } from 'theme-ui';\n  3 |\n> 4 | export default {\n    | ^\n  5 |   title: 'Toggle',\n  6 | };\n  7 |\n\n./src/theme/Toggle.stories.js:\nimport React, { useState } from 'react';\nimport { Switch } from 'theme-ui';\n\nexport default {\n  title: 'Toggle',\n};\n\nexport const ToggleStory = {\n  args: {\n    defaultChecked: true,\n    disabled: false,\n  },\n  argTypes: {\n    defaultChecked: { name: 'Default Checked', control: 'boolean' },\n    disabled: { name: 'Disable', control: 'boolean' },\n  },\n\n  render: ({ defaultChecked, disabled }) => {\n    const [isChecked, setChecked] = useState(defaultChecked);\n    const handleToggle = () => setChecked(!isChecked);\n\n    return (\n      <div>\n        <Switch checked={isChecked} disabled={disabled} onClick={handleToggle} />\n      </div>\n    );\n  },\n\n  name: 'Toggle',\n\n  parameters: {\n    design: {\n      type: 'figma',\n      url: 'https://www.figma.com/file/iuXkrpuLTXExSnuPJE3Jtn/Tidepool-Design-System---Sprint-1?node-id=2178%3A0',\n    },\n  },\n};\n"
+        "message": "We could not detect the component from your story file. Specify meta.component.\n  2 | import { Switch } from 'theme-ui';\n  3 |\n> 4 | export default {\n    | ^\n  5 |   title: 'Toggle',\n  6 | };\n  7 |\n\n./src/theme/Toggle.stories.js:\nimport React, { useState } from 'react';\nimport { Switch } from 'theme-ui';\n\nexport default {\n  title: 'Toggle',\n};\n\nexport const ToggleStory = {\n  args: {\n    defaultChecked: true,\n    disabled: false,\n  },\n  argTypes: {\n    defaultChecked: { name: 'Default Checked', control: 'boolean' },\n    disabled: { name: 'Disable', control: 'boolean' },\n  },\n\n  render: ({ defaultChecked, disabled }) => {\n    const [isChecked, setChecked] = useState(defaultChecked);\n    const handleToggle = () => setChecked(!isChecked);\n\n    return (\n      <div>\n        <Switch checked={isChecked} disabled={disabled} onChange={handleToggle} />\n      </div>\n    );\n  },\n\n  name: 'Toggle',\n\n  parameters: {\n    design: {\n      type: 'figma',\n      url: 'https://www.figma.com/file/iuXkrpuLTXExSnuPJE3Jtn/Tidepool-Design-System---Sprint-1?node-id=2178%3A0',\n    },\n  },\n};\n"
       },
       "stories": [
         {
           "id": "toggle--toggle-story",
           "name": "Toggle",
-          "snippet": "const ToggleStory = ({ defaultChecked, disabled }) => {\n  const [isChecked, setChecked] = useState(defaultChecked);\n  const handleToggle = () => setChecked(!isChecked);\n\n  return (\n    <div>\n      <Switch checked={isChecked} disabled={disabled} onClick={handleToggle} />\n    </div>\n  );\n};"
+          "snippet": "const ToggleStory = ({ defaultChecked, disabled }) => {\n  const [isChecked, setChecked] = useState(defaultChecked);\n  const handleToggle = () => setChecked(!isChecked);\n\n  return (\n    <div>\n      <Switch checked={isChecked} disabled={disabled} onChange={handleToggle} />\n    </div>\n  );\n};"
         }
       ],
       "import": "import { Switch } from 'theme-ui';"
@@ -3602,6 +3621,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 1177
+    "durationMs": 1129
   }
 }

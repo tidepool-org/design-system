@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.1s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -1011,7 +1011,7 @@ import React from 'react';</code></pre>
           showIcon={showIcon}
           key={`banner-${index}`}
           label={`banner-${index}`}
-          onDismiss={() =&gt; () =&gt; handleDismissed(index)}
+          onDismiss={() =&gt; handleDismissed(index)}
           onAction={alert.actionText ? () =&gt; action(alert.actionText)() : undefined}
           {...alert}
         /&gt;
@@ -1434,7 +1434,7 @@ import { Card } from '@tidepool/design-system';</code></pre>
 
   return (
     &lt;Flex sx={{ gap: 3, flexWrap: [&#39;wrap&#39;, null, &#39;nowrap&#39;] }}&gt;
-      {map(cards, card =&gt; &lt;Card {...card} /&gt;)}
+      {map(cards, card =&gt; &lt;Card key={card.title} {...card} /&gt;)}
     &lt;/Flex&gt;
   );
 };</code></pre>
@@ -1465,7 +1465,7 @@ import { Card } from '@tidepool/design-system';</code></pre>
 
   return (
     &lt;Flex sx={{ flexDirection: &#39;column&#39;, gap: 3 }}&gt;
-      {map(cards, card =&gt; &lt;Card variant=&quot;containers.cardHorizontal&quot; {...card} /&gt;)}
+      {map(cards, card =&gt; &lt;Card key={card.title} variant=&quot;containers.cardHorizontal&quot; {...card} /&gt;)}
     &lt;/Flex&gt;
   );
 };</code></pre>
@@ -1790,7 +1790,7 @@ variant?: enum = &#39;fluid&#39;</code></pre>
 
 focusedInput?: any = null
 
-getDisplayFormat: func
+getDisplayFormat?: func = () =&gt; &#39;MMM D, YYYY&#39;
 
 isOutsideRange?: any = noop
 
@@ -1945,7 +1945,7 @@ import WindowSizeListener from 'react-window-size-listener';</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>delta: number
 
-formatPercentage: func
+formatPercentage?: func = value =&gt; String(Math.round(value * 100))
 
 max: number</code></pre>
           </div>
@@ -2955,7 +2955,7 @@ onMenuOpen?: func = noop
 
 options: arrayOf
 
-placeholder?: string = t(&#39;Select one or more&#39;)
+placeholder?: string
 
 required?: bool
 
@@ -2965,7 +2965,7 @@ setFieldValue: func
 
 themeProps?: shape = {}
 
-value?: string</code></pre>
+value?: string = &#39;&#39;</code></pre>
           </div>
         </div>
     
@@ -3290,12 +3290,7 @@ import { action } from 'storybook/actions';</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>buttonVariant?: enum = &#39;pagination&#39;
 
-controlLabels?: shape = {
-  first: t(&#39;First&#39;),
-  last: t(&#39;Last&#39;),
-  previous: t(&#39;Previous&#39;),
-  next: t(&#39;Next&#39;),
-}
+controlLabels?: shape
 
 id: string
 
@@ -4210,7 +4205,7 @@ import React from 'react';</code></pre>
     &lt;React.Fragment&gt;
       &lt;Button
         variant=&quot;filter&quot;
-        active={filterActive}
+        selected={filterActive}
         {...bindTrigger(popupState)}
         icon={KeyboardArrowDownRoundedIcon}
         iconLabel=&quot;Search By&quot;
@@ -4308,6 +4303,7 @@ import React from 'react';</code></pre>
               }}
               key={key}
               icon={option.id === selected.id ? CheckRoundedIcon : null}
+              iconLabel=&quot;Selected&quot;
               onClick={() =&gt; handleSelect(option)}
             &gt;
               {option.label}
@@ -4762,6 +4758,7 @@ import { SlideShow, SlideShowItem } from '@tidepool/design-system';</code></pre>
               <pre><code>const SlideShows = ({ axis }) =&gt; (
   &lt;SlideShow
     axis={axis}
+    label=&quot;Data sharing questions&quot;
     items={items}
     renderItem={({ item, index, isSnapPoint }) =&gt; (
       &lt;SlideShowItem
@@ -4844,21 +4841,21 @@ activeSubStep?: number
 
 aria-label: string
 
-backText?: string = t(&#39;Back&#39;)
+backText?: string
 
-completeText?: string = t(&#39;Continue&#39;)
+completeText?: string
 
 disableDefaultStepHandlers?: bool = false
 
-history?: shape = window.history
+history?: shape
 
 id: string
 
-location?: shape = window.location
+location?: shape
 
 onStepChange?: func
 
-skipText?: string = t(&#39;Skip&#39;)
+skipText?: string
 
 steps?: arrayOf
 
@@ -5011,7 +5008,6 @@ import { Checkbox, Stepper } from '@tidepool/design-system';</code></pre>
       },
       panel: {
         padding: 3,
-        minHeight: &#39;20em&#39;,
       },
       steps: {
         backgroundColor: background,
@@ -5043,7 +5039,7 @@ import { Checkbox, Stepper } from '@tidepool/design-system';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tables</h2>
       <div class="badges">
-        <label for="c-27-tables-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-27-tables-props" class="badge ok as-toggle">20 prop types</label>
         <label for="c-27-tables-info" class="badge info as-toggle">1 info</label>
         <label for="c-27-tables-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -5079,7 +5075,7 @@ import { Checkbox, Stepper } from '@tidepool/design-system';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">19 prop types</span>
+              <span class="badge ok">20 prop types</span>
             </div>
             <pre><code>Component: src/components/Table/Table.js::Table</code></pre>
             <pre><code>Props:</code></pre>
@@ -5091,7 +5087,7 @@ data: array
 
 emptyContentNode?: node
 
-emptyText?: string = t(&#39;There are no results to show.&#39;)
+emptyText?: string
 
 id: string
 
@@ -5106,6 +5102,8 @@ onSort?: func
 order?: enum = &#39;asc&#39;
 
 orderBy?: string
+
+page?: number = 1
 
 pagination?: bool
 
@@ -5159,7 +5157,6 @@ import React from 'react';</code></pre>
         &lt;TextInput
           themeProps={{
             width: &#39;auto&#39;,
-            minWidth: &#39;250px&#39;,
           }}
           placeholder=&quot;enter search text&quot;
           icon={SearchIcon}
@@ -5207,10 +5204,10 @@ import React from 'react';</code></pre>
   };
 
   const rowsPerPageOptions = [
-    { value: 3, label: &#39;3&#39; },
-    { value: 5, label: &#39;5&#39; },
-    { value: 10, label: &#39;10&#39; },
-    { value: 15, label: &#39;15&#39; },
+    { value: &#39;3&#39;, label: &#39;3&#39; },
+    { value: &#39;5&#39;, label: &#39;5&#39; },
+    { value: &#39;10&#39;, label: &#39;10&#39; },
+    { value: &#39;15&#39;, label: &#39;15&#39; },
   ];
 
   return (
@@ -5224,14 +5221,13 @@ import React from 'react';</code></pre>
           label=&quot;Rows per Page&quot;
           name=&quot;row-count-select&quot;
           options={rowsPerPageOptions}
-          value={rowsPerPage}
+          value={String(rowsPerPage)}
           onChange={handleRowsPerPageChange}
           variant=&quot;condensed&quot;
         /&gt;
         &lt;TextInput
           themeProps={{
             width: &#39;auto&#39;,
-            minWidth: &#39;250px&#39;,
           }}
           placeholder=&quot;enter search text&quot;
           icon={SearchIcon}
@@ -5402,7 +5398,6 @@ export const TabGroupStory = {
         },
         panel: {
           padding: 3,
-          minHeight: &#39;20em&#39;,
         },
         tabs: {
           backgroundColor: background,
@@ -5510,7 +5505,6 @@ import { Icon, TabGroup } from '@tidepool/design-system';</code></pre>
       },
       panel: {
         padding: 3,
-        minHeight: &#39;20em&#39;,
       },
       tabs: {
         backgroundColor: background,
@@ -6065,7 +6059,7 @@ export const ToggleStory = {
 
     return (
       &lt;div&gt;
-        &lt;Switch checked={isChecked} disabled={disabled} onClick={handleToggle} /&gt;
+        &lt;Switch checked={isChecked} disabled={disabled} onChange={handleToggle} /&gt;
       &lt;/div&gt;
     );
   },
@@ -6117,7 +6111,7 @@ export const ToggleStory = {
 
   return (
     &lt;div&gt;
-      &lt;Switch checked={isChecked} disabled={disabled} onClick={handleToggle} /&gt;
+      &lt;Switch checked={isChecked} disabled={disabled} onChange={handleToggle} /&gt;
     &lt;/div&gt;
   );
 };</code></pre>
@@ -6753,7 +6747,6 @@ export const TabGroupStory = {
         },
         panel: {
           padding: 3,
-          minHeight: &#39;20em&#39;,
         },
         tabs: {
           backgroundColor: background,
@@ -6861,7 +6854,6 @@ import { Icon, TabGroup } from '@tidepool/design-system';</code></pre>
       },
       panel: {
         padding: 3,
-        minHeight: &#39;20em&#39;,
       },
       tabs: {
         backgroundColor: background,
@@ -6962,7 +6954,7 @@ export const ToggleStory = {
 
     return (
       &lt;div&gt;
-        &lt;Switch checked={isChecked} disabled={disabled} onClick={handleToggle} /&gt;
+        &lt;Switch checked={isChecked} disabled={disabled} onChange={handleToggle} /&gt;
       &lt;/div&gt;
     );
   },
@@ -7014,7 +7006,7 @@ export const ToggleStory = {
 
   return (
     &lt;div&gt;
-      &lt;Switch checked={isChecked} disabled={disabled} onClick={handleToggle} /&gt;
+      &lt;Switch checked={isChecked} disabled={disabled} onChange={handleToggle} /&gt;
     &lt;/div&gt;
   );
 };</code></pre>
