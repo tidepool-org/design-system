@@ -28,6 +28,8 @@ describe('elements/Dialog — DialogTitle', () => {
     const onBack = jest.fn();
     render(<DialogTitle onBack={onBack}>My title</DialogTitle>);
 
+    expect(screen.getByText('Back')).toBeInTheDocument();
+
     fireEvent.click(screen.getByLabelText('dialog back button'));
     expect(onBack).toHaveBeenCalledTimes(1);
   });

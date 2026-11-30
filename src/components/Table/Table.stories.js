@@ -56,8 +56,8 @@ const renderPatient = ({ patient }) => {
     <Flex sx={{ alignItems: 'center' }}>
       <Avatar color={`${patient.color}.9`} bg={`${patient.color}.0`} mr={3} initials={initials} />
       <Box>
-        <Text fontWeight="medium">{patient.name}</Text>
-        <Text>{patient.email}</Text>
+        <Text sx={{ display: 'block', fontWeight: 'medium' }}>{patient.name}</Text>
+        <Text sx={{ display: 'block' }}>{patient.email}</Text>
       </Box>
     </Flex>
   );
@@ -107,6 +107,7 @@ function RoleTitleComponent() {
         fontSize={1}
         variant="default"
         icon={InfoOutlinedIcon}
+        label="About roles"
         onClick={action('Popover with some info')}
       />
     </Flex>
@@ -202,7 +203,6 @@ export const Simple = {
           <TextInput
             themeProps={{
               width: 'auto',
-              minWidth: '250px',
             }}
             placeholder="enter search text"
             icon={SearchIcon}
@@ -253,10 +253,10 @@ export const Paged = {
     };
 
     const rowsPerPageOptions = [
-      { value: 3, label: '3' },
-      { value: 5, label: '5' },
-      { value: 10, label: '10' },
-      { value: 15, label: '15' },
+      { value: '3', label: '3' },
+      { value: '5', label: '5' },
+      { value: '10', label: '10' },
+      { value: '15', label: '15' },
     ];
 
     return (
@@ -270,14 +270,13 @@ export const Paged = {
             label="Rows per Page"
             name="row-count-select"
             options={rowsPerPageOptions}
-            value={rowsPerPage}
+            value={String(rowsPerPage)}
             onChange={handleRowsPerPageChange}
             variant="condensed"
           />
           <TextInput
             themeProps={{
               width: 'auto',
-              minWidth: '250px',
             }}
             placeholder="enter search text"
             icon={SearchIcon}

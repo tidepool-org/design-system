@@ -158,7 +158,6 @@ export const StepperStory = {
         },
         panel: {
           padding: 3,
-          minHeight: '20em',
         },
         steps: {
           backgroundColor: background,

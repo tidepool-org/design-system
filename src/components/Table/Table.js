@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
+import { useTranslation } from 'react-i18next';
 import { default as Base, TableProps } from '@material-ui/core/Table';
 import TableBody from '@material-ui/core/TableBody';
 import TableCell from '@material-ui/core/TableCell';
@@ -22,9 +23,6 @@ import styled from '@emotion/styled';
 import Pagination from '../Pagination/Pagination';
 import Pill from '../Pill/Pill';
 import { radii } from '../../theme/baseTheme';
-import i18next from 'i18next';
-
-const t = i18next.t.bind(i18next);
 
 function descendingComparator(a, b, orderBy) {
   const compA = get(a, orderBy);
@@ -94,11 +92,13 @@ const StyledTable = styled(Base)`
 `;
 
 export const Table = React.memo(props => {
+  const { t } = useTranslation();
+
   const {
     columns,
     data,
     emptyContentNode,
-    emptyText,
+    emptyText = t('There are no results to show.'),
     id,
     label,
     onFilter,
@@ -200,8 +200,10 @@ export const Table = React.memo(props => {
                   <Box
                     className="table-header-inner-cell"
                     as={InnerCell}
-                    active={orderBy === colSortBy}
-                    direction={orderBy === colSortBy ? order : col.defaultOrder || 'asc'}
+                    {...(col.sortable ? {
+                      active: orderBy === colSortBy,
+                      direction: orderBy === colSortBy ? order : col.defaultOrder || 'asc',
+                    } : {})}
                     onClick={col.sortable ? createSortHandler(colSortBy, col.field) : noop}
                   >
                     {col.tag && (
@@ -238,7 +240,7 @@ export const Table = React.memo(props => {
                   scope={index === 0 ? 'row' : undefined}
                   align={col.align || (index === 0 ? 'left' : 'right')}
                   size={get(col, 'size', 'medium')}
-                  padding={get(col, 'padding', 'default')}
+                  padding={get(col, 'padding', 'normal')}
                   className={tableCellClassNames(col, d)}
                 >
                   {!(col.hideEmpty && !d[col.field]) && (
@@ -301,6 +303,7 @@ Table.propTypes = {
   onFilter: PropTypes.func,
   order: PropTypes.oneOf(['asc', 'desc']),
   orderBy: PropTypes.string,
+  page: PropTypes.number,
   pagination: PropTypes.bool,
   paginationProps: PropTypes.object,
   rowHover: PropTypes.bool,
@@ -313,8 +316,8 @@ Table.propTypes = {
 };
 
 Table.defaultProps = {
-  emptyText: t('There are no results to show.'),
   order: 'asc',
+  page: 1,
   rowHover: true,
   variant: 'default',
   paginationProps: {

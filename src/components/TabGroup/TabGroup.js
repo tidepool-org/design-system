@@ -118,7 +118,7 @@ export function TabGroup(props) {
         />
       </Box>
       <Box className="tab-panels" {...themeProps.panel}>
-        {map(children, (Child, index) => (
+        {map(React.Children.toArray(children), (Child, index) => (
           React.cloneElement(Child, {
             key: index,
             role: 'tabpanel',
@@ -146,7 +146,7 @@ TabGroup.propTypes = {
   }),
   tabs: PropTypes.arrayOf(PropTypes.shape({
     label: PropTypes.string,
-    icon: PropTypes.elementType,
+    icon: PropTypes.node,
     disabled: PropTypes.bool,
   })),
 };

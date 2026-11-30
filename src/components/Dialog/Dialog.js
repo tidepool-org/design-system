@@ -3,13 +3,11 @@ import PropTypes from 'prop-types';
 import CloseRoundedIcon from '@material-ui/icons/CloseRounded';
 import MuiDialog, { DialogProps } from '@material-ui/core/Dialog';
 import styled from '@emotion/styled';
+import { useTranslation } from 'react-i18next';
 import { Flex, FlexProps, Box, BoxProps, Text } from 'theme-ui';
 import ArrowBackRoundedIcon from '@material-ui/icons/ArrowBackRounded';
 
 import { Icon } from '../Icon/Icon';
-import i18next from 'i18next';
-
-const t = i18next.t.bind(i18next);
 
 import {
   borders,
@@ -26,9 +24,12 @@ export const DIALOG_FULL_SCREEN_QUERY = `@media screen and (max-width: ${MOBILE_
 
 /* Dialog Title Start */
 export function DialogTitle(props) {
+  const { t } = useTranslation();
+
   const {
     children,
     closeIcon,
+    divider,
     onBack,
     onClose,
     sx = {},
@@ -38,7 +39,7 @@ export function DialogTitle(props) {
   return (
     <Flex
       p={3}
-      sx={{ overflow: 'hidden', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'nowrap', borderBottom: props.divider ? borders.dividerDarkThin : 'unset', ...sx }}
+      sx={{ overflow: 'hidden', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'nowrap', borderBottom: divider ? borders.dividerDarkThin : 'unset', ...sx }}
       {...dialogTitleProps}
     >
       <Box sx={{ flexGrow: 1, flexBasis: onBack ? 'auto' : 0, textAlign: 'left' }}>

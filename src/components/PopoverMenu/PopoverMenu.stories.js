@@ -55,7 +55,7 @@ export const Open = {
   argTypes,
   render,
   play: async () => {
-    await userEvent.click(await screen.findByLabelText('info'));
+    await userEvent.click(await screen.findByLabelText('more actions'));
     await screen.findByText('Edit patient details');
   },
   name: 'Open',

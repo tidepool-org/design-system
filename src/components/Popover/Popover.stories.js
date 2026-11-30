@@ -124,7 +124,7 @@ export const FilterMenu = {
       <React.Fragment>
         <Button
           variant="filter"
-          active={filterActive}
+          selected={filterActive}
           {...bindTrigger(popupState)}
           icon={KeyboardArrowDownRoundedIcon}
           iconLabel="Search By"
@@ -225,6 +225,7 @@ export const JumpMenu = {
                 }}
                 key={key}
                 icon={option.id === selected.id ? CheckRoundedIcon : null}
+                iconLabel="Selected"
                 onClick={() => handleSelect(option)}
               >
                 {option.label}

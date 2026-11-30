@@ -23,7 +23,7 @@ export function Container(props) {
     <Box
       variant={`containers.${variant}`}
     >
-      {showBannerImage && (
+      {showBannerImage && !!bannerImage && (
         <Flex
           className="container-banner-image"
           sx={{
@@ -33,6 +33,7 @@ export function Container(props) {
         >
           <Image
             src={bannerImage}
+            alt=""
             sx={{
               width: '100%',
               height: '100%',

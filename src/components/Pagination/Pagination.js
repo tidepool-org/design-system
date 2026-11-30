@@ -1,7 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
+import { useTranslation } from 'react-i18next';
 import map from 'lodash/map';
+import omit from 'lodash/omit';
 import remove from 'lodash/remove';
 import includes from 'lodash/includes';
 import capitalize from 'lodash/capitalize';
@@ -12,16 +14,37 @@ import NavigateBeforeRoundedIcon from '@material-ui/icons/NavigateBeforeRounded'
 import NavigateNextRoundedIcon from '@material-ui/icons/NavigateNextRounded';
 import MoreHorizRoundedIcon from '@material-ui/icons/MoreHorizRounded';
 import { usePagination, PaginationProps } from '@material-ui/lab/Pagination';
-import i18next from 'i18next';
 
 import Button from '../Button/Button';
 import Icon from '../Icon/Icon';
 import baseTheme from '../../theme/baseTheme';
 
-const t = i18next.t.bind(i18next);
+// Options for usePagination only; React warns when they reach the nav element.
+const HOOK_ONLY_PROPS = [
+  'boundaryCount',
+  'defaultPage',
+  'hideNextButton',
+  'hidePrevButton',
+  'showFirstButton',
+  'showLastButton',
+  'siblingCount',
+];
 
 export function Pagination(props) {
-  const { id, variant, buttonVariant, controlLabels, ...paginationProps } = props;
+  const { t } = useTranslation();
+
+  const {
+    id,
+    variant,
+    buttonVariant,
+    controlLabels = {
+      first: t('First'),
+      last: t('Last'),
+      previous: t('Previous'),
+      next: t('Next'),
+    },
+    ...paginationProps
+  } = props;
 
   const classNames = cx({
     condensed: variant === 'condensed',
@@ -32,7 +55,7 @@ export function Pagination(props) {
   const nextControls = remove(items, ({ type }) => includes(['next', 'last'], type));
 
   return (
-    <Box as="nav" variant={`paginators.${variant}`} {...paginationProps}>
+    <Box as="nav" variant={`paginators.${variant}`} {...omit(paginationProps, HOOK_ONLY_PROPS)}>
       <ul className={classNames}>
         <li>
           <ul className="prev-controls">
@@ -110,12 +133,6 @@ Pagination.propTypes = {
 Pagination.defaultProps = {
   variant: 'default',
   buttonVariant: 'pagination',
-  controlLabels: {
-    first: t('First'),
-    last: t('Last'),
-    previous: t('Previous'),
-    next: t('Next'),
-  },
 };
 
 export default Pagination;

@@ -2,6 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Box, Label, BoxProps } from 'theme-ui';
 import ReactSelect, { createFilter } from 'react-select';
+import { useTranslation } from 'react-i18next';
 import cx from 'classnames';
 import intersectionBy from 'lodash/intersectionBy';
 import map from 'lodash/map';
@@ -9,9 +10,6 @@ import noop from 'lodash/noop';
 
 import { fontWeights, colors } from '../../theme/baseTheme';
 import { Caption } from '../FontStyles/FontStyles';
-import i18next from 'i18next';
-
-const t = i18next.t.bind(i18next);
 
 const selectElementStyleOverrides = {
   option: base => ({ ...base, paddingLeft: '4px', paddingRight: '4px', fontSize: 14, color: colors.blueGreyDark }),
@@ -50,6 +48,8 @@ const selectElementStyleOverrides = {
 };
 
 export function MultiSelect(props) {
+  const { t } = useTranslation();
+
   const {
     disabled,
     innerRef,
@@ -61,6 +61,7 @@ export function MultiSelect(props) {
     onMenuOpen,
     onChange: onChangeProp,
     options,
+    placeholder = t('Select one or more'),
     themeProps,
     width,
     required,
@@ -92,8 +93,10 @@ export function MultiSelect(props) {
         </Label>
       )}
 
-      <Box alignItems="center" className={classNames} variant="inputs.select.multi" sx={{ border: 0 }}>
+      <Box className={classNames} variant="inputs.select.multi" sx={{ border: 0 }}>
         <ReactSelect
+          isDisabled={disabled}
+          placeholder={placeholder}
           {...selectProps}
           styles={selectElementStyleOverrides}
           value={intersectionBy(
@@ -149,7 +152,7 @@ MultiSelect.propTypes = {
     value: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
   })).isRequired,
-  placeholder: PropTypes.string.isRequired,
+  placeholder: PropTypes.string,
   required: PropTypes.bool,
   selectMenuHeight: PropTypes.number,
   setFieldValue: PropTypes.func.isRequired,
@@ -160,7 +163,7 @@ MultiSelect.displayName = 'MultiSelect';
 
 MultiSelect.defaultProps = {
   themeProps: {},
-  placeholder: t('Select one or more'),
+  value: '',
   onChange: noop,
   onMenuClose: noop,
   onMenuOpen: noop,

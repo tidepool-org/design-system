@@ -110,7 +110,7 @@ export function RadioGroup(props) {
       {...wrapperProps}
     >
       {label && (
-        <Label for={name} mb={2} id={labelId}>
+        <Label htmlFor={name} mb={2} id={labelId}>
           <Caption
             sx={{
               fontWeight: fontWeights.medium,

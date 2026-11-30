@@ -49,6 +49,7 @@ export const SlideShows = {
   render: ({ axis }) => (
     <SlideShow
       axis={axis}
+      label="Data sharing questions"
       items={items}
       renderItem={({ item, index, isSnapPoint }) => (
         <SlideShowItem

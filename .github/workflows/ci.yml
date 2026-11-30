@@ -6,7 +6,9 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
 
-concurrency: ci-${{ github.ref }}
+# One group per pull request. A merged pull request's `closed` event has the base branch as its
+# ref, so a group keyed on the ref alone would let a push to main cancel a queued preview removal.
+concurrency: ci-${{ github.event.pull_request.number || github.ref }}
 
 permissions:
   contents: read
@@ -62,6 +64,8 @@ jobs:
         with:
           folder: storybook-static
           clean-exclude: pr-preview/
+          # Previews deploy to the same branch; a forced push could drop one that landed meanwhile.
+          force: false
       - name: Deploy or remove the pull request's preview
         if: github.event_name == 'pull_request'
         uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2

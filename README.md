@@ -8,25 +8,29 @@ Tidepool's web design system: the [theme-ui](https://theme-ui.com) theme and the
 yarn add @tidepool/design-system
 ```
 
-The package expects the consuming app to provide React, theme-ui, Emotion, Material-UI v4 and i18next; see `peerDependencies` in `package.json` for the versions.
+The package expects the consuming app to provide React, theme-ui, Emotion, Material-UI v4, i18next and react-i18next; see `peerDependencies` in `package.json` for the versions.
 
 ## Use
 
 Components come from the package root, the theme from its own entry point:
 
 ```js
-import { ThemeProvider } from 'theme-ui';
+import { ThemeUIProvider } from 'theme-ui';
 import { Button } from '@tidepool/design-system';
 import baseTheme from '@tidepool/design-system/theme';
 
 const App = () => (
-  <ThemeProvider theme={baseTheme}>
+  <ThemeUIProvider theme={baseTheme}>
     <Button variant="primary">Save</Button>
-  </ThemeProvider>
+  </ThemeUIProvider>
 );
 ```
 
-The package ships CommonJS compiled with Babel; the consuming app bundles it.
+The package ships CommonJS compiled with Babel; the consuming app bundles it. What the app has to provide:
+
+- **A CSS loader.** The date pickers import `react-dates/lib/css/_datepicker.css`. In Jest, map `\.css$` to an empty module, as this repo's `jest.config.js` does.
+- **Translations.** Components read their built-in labels ("Back", "Next", "There are no results to show.") through react-i18next. Initialise i18next with `initReactI18next` and the labels are translated; without it they render in English.
+- **Fonts.** The theme names the Basis font family, but the package's code loads no font; the app declares its own `@font-face` rules, as `.storybook/fonts.css` does here.
 
 ## Develop
 

@@ -21,7 +21,7 @@ export const ToggleStory = {
 
     return (
       <div>
-        <Switch checked={isChecked} disabled={disabled} onClick={handleToggle} />
+        <Switch checked={isChecked} disabled={disabled} onChange={handleToggle} />
       </div>
     );
   },

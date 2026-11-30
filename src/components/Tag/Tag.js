@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
-import { withTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Flex, Text, BoxProps, FlexProps } from 'theme-ui';
 import cx from 'classnames';
 import compact from 'lodash/compact';
@@ -112,7 +112,9 @@ Tag.defaultProps = {
   variant: 'default',
 };
 
-export const TagList = withTranslation()(props => {
+export function TagList(props) {
+  const { t } = useTranslation();
+
   const {
     popupId,
     tags,
@@ -122,7 +124,6 @@ export const TagList = withTranslation()(props => {
     tagProps,
     selectedTagProps,
     sx = {},
-    t,
     ...themeProps
   } = props;
 
@@ -168,8 +169,8 @@ export const TagList = withTranslation()(props => {
   const popoverTriggerFontSize = tagProps.variant === 'compact' ? '10px' : '12px';
   const flexWrap = maxCharactersVisible ? 'nowrap' : 'wrap';
 
-  function EditTagsIcon() {
-    return <Icon
+  const editTagsIcon = (
+    <Icon
       className="edit-tags-trigger"
       variant="default"
       icon={EditIcon}
@@ -184,8 +185,8 @@ export const TagList = withTranslation()(props => {
         popupState.close();
         onClickEdit();
       }}
-    />;
-  }
+    />
+  );
 
   return (
     <Flex
@@ -236,7 +237,7 @@ export const TagList = withTranslation()(props => {
             anchorEl={anchorRef.current}
           >
             <Flex
-              classname="tag-list-overflow"
+              className="tag-list-overflow"
               p={1}
               sx={{ maxWidth: '250px', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}
             >
@@ -254,12 +255,10 @@ export const TagList = withTranslation()(props => {
         </React.Fragment>
       )}
 
-      {!!onClickEdit && (
-        <EditTagsIcon />
-      )}
+      {!!onClickEdit && editTagsIcon}
     </Flex>
   );
-});
+}
 
 TagList.propTypes = {
   ...FlexProps,
@@ -273,7 +272,6 @@ TagList.propTypes = {
 
 TagList.defaultProps = {
   popupId: 'tagListOverflow',
-  tagVariant: 'default',
   tags: [],
   tagProps: {},
   selectedTagProps: {},

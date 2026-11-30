@@ -82,7 +82,6 @@ export const TabGroupStory = {
         },
         panel: {
           padding: 3,
-          minHeight: '20em',
         },
         tabs: {
           backgroundColor: background,

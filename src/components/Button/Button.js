@@ -143,10 +143,16 @@ Button.propTypes = {
   tagFontSize: PropTypes.string,
   variant: PropTypes.oneOf([
     'primary',
+    'primaryCondensed',
     'secondary',
+    'secondaryCondensed',
     'tertiary',
+    'tertiaryCondensed',
+    'quickAction',
+    'quickActionCondensed',
     'danger',
     'textPrimary',
+    'textPrimaryLink',
     'textSecondary',
     'textTertiary',
     'actionListItem',
@@ -157,6 +163,7 @@ Button.propTypes = {
     'filter',
     'chip',
     'tab',
+    'large',
   ]),
 };
 

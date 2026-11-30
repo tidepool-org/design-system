@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import styled from '@emotion/styled';
+import { useTranslation } from 'react-i18next';
 import { Box, Flex, Text, BoxProps, FlexProps } from 'theme-ui';
 import { default as Base, StepperProps } from '@material-ui/core/Stepper';
 import Step from '@material-ui/core/Step';
@@ -11,13 +12,10 @@ import map from 'lodash/map';
 import omit from 'lodash/omit';
 import isFunction from 'lodash/isFunction';
 import cx from 'classnames';
-import i18next from 'i18next';
 
 import Button from '../Button/Button';
 import { colors, transitions } from '../../theme/baseTheme';
 import { usePrevious } from '../../utils/usePrevious';
-
-const t = i18next.t.bind(i18next);
 
 const StyledStepper = styled(Base)`
   font-size: inherit;
@@ -54,18 +52,20 @@ StyledStepper.propTypes = {
 };
 
 export function Stepper(props) {
+  const { t } = useTranslation();
+
   const {
     activeStep: activeStepProp,
     activeSubStep: activeSubStepProp,
-    backText,
+    backText = t('Back'),
     children,
-    completeText,
+    completeText = t('Continue'),
     disableDefaultStepHandlers,
     id,
-    history,
-    location,
+    history = window.history,
+    location = window.location,
     onStepChange,
-    skipText,
+    skipText = t('Skip'),
     steps,
     themeProps,
     variant,
@@ -304,7 +304,7 @@ export function Stepper(props) {
 
     // Calling `handleStepEnter` last allows us to redirect to another step after any step/subStep
     // updates, including those from the generic `onStepChange`, have taken effect.
-    if (prevActiveStep && (activeStep !== prevActiveStep)) handleStepEnter();
+    if (prevActiveStep !== undefined && (activeStep !== prevActiveStep)) handleStepEnter();
   }, [activeStep, activeSubStep]);
 
   const handleSkip = () => {
@@ -505,12 +505,7 @@ Stepper.propTypes = {
 };
 
 Stepper.defaultProps = {
-  backText: t('Back'),
-  completeText: t('Continue'),
   disableDefaultStepHandlers: false,
-  history: window.history,
-  location: window.location,
-  skipText: t('Skip'),
   themeProps: {},
   variant: 'horizontal',
 };

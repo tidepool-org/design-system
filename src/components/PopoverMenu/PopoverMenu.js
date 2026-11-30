@@ -40,7 +40,7 @@ function PopoverMenu(props) {
     <Box onClick={event => event.stopPropagation()}>
       <Icon
         color="text.primary"
-        label="info"
+        label={iconLabel}
         icon={icon}
         iconSrc={iconSrc}
         variant="button"
@@ -52,6 +52,7 @@ function PopoverMenu(props) {
       <Popover
         anchorOrigin={anchorOrigin}
         transformOrigin={transformOrigin}
+        width={popoverWidth}
         {...bindPopover(popupState)}
       >
         {map(items, item => (

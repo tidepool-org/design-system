@@ -39,7 +39,7 @@ export const Cards = {
 
     return (
       <Flex sx={{ gap: 3, flexWrap: ['wrap', null, 'nowrap'] }}>
-        {map(cards, card => <Card {...card} />)}
+        {map(cards, card => <Card key={card.title} {...card} />)}
       </Flex>
     );
   },
@@ -73,7 +73,7 @@ export const HorizontalCards = {
 
     return (
       <Flex sx={{ flexDirection: 'column', gap: 3 }}>
-        {map(cards, card => <Card variant="containers.cardHorizontal" {...card} />)}
+        {map(cards, card => <Card key={card.title} variant="containers.cardHorizontal" {...card} />)}
       </Flex>
     );
   },

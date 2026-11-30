@@ -7,6 +7,7 @@ import NavigateNextRoundedIcon from '@material-ui/icons/NavigateNextRounded';
 import CloseRoundedIcon from '@material-ui/icons/CloseRounded';
 import map from 'lodash/map';
 import noop from 'lodash/noop';
+import omit from 'lodash/omit';
 import styled from '@emotion/styled';
 import { Label, Box, Flex, BoxProps } from 'theme-ui';
 import cx from 'classnames';
@@ -128,7 +129,7 @@ export function DatePicker(props) {
   return (
     <Box as={StyledDatePicker} {...themeProps}>
       {label && (
-        <Label htmlFor={name}>
+        <Label htmlFor={props.id}>
           <Caption
             sx={{
               fontWeight: fontWeights.medium,
@@ -152,7 +153,6 @@ export function DatePicker(props) {
           onFocusChange(newFocused);
         }}
         id={props.id}
-        name={props.name}
         numberOfMonths={1}
         placeholder="mm/dd/yyyy"
         displayFormat="MMM D, YYYY"
@@ -166,7 +166,7 @@ export function DatePicker(props) {
         showClearDate
         renderMonthElement={showYearPicker ? renderMonthElement : undefined}
         transitionDuration={showYearPicker ? 0 : undefined}
-        {...datePickerProps}
+        {...omit(datePickerProps, 'name')}
       />
       {error && (
         <Caption ml={2} mt={2} className={inputClasses}>

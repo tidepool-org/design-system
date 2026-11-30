@@ -70,6 +70,7 @@ import Button from '../Button/Button';
 - React: Functional components with hooks (useState, useEffect, useCallback, useMemo)
 - App state: Components take what they need as props. No redux, no router, no API calls.
 - Translations: Use `react-i18next` with `useTranslation()` hook
+- Translated defaults: resolve them at render (`const { emptyText = t('No results') } = props`), never in `defaultProps` or at module scope, which run at import, before the app has set up i18next
 
 ### theme-ui Patterns
 - Use theme-ui components for layout: `Box`, `Flex`, `Text`, `Divider`, `Link`

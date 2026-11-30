@@ -124,7 +124,7 @@ export function DateRangePicker(props) {
   return (
     <Box as={StyledDateRangePicker} {...themeProps}>
       {label && (
-        <Label htmlFor={name}>
+        <Label htmlFor={props.startDateId}>
           <Caption
             sx={{
               fontWeight: fontWeights.medium,
@@ -165,7 +165,6 @@ export function DateRangePicker(props) {
         <Box ml={2} mt={2}>
           {errors.startDate && (
             <Caption
-              lineHeight={3}
               className={inputClasses}
             >
               {errors.startDate}
@@ -174,7 +173,6 @@ export function DateRangePicker(props) {
 
           {errors.endDate && (
             <Caption
-              lineHeight={3}
               className={inputClasses}
             >
               {errors.endDate}
@@ -188,7 +186,7 @@ export function DateRangePicker(props) {
 
 DateRangePicker.propTypes = {
   ...DateRangePickerShape,
-  getDisplayFormat: PropTypes.func.isRequired,
+  getDisplayFormat: PropTypes.func,
   themeProps: PropTypes.shape(BoxProps),
 };
 
@@ -196,6 +194,7 @@ DateRangePicker.defaultProps = {
   startDate: null,
   endDate: null,
   focusedInput: null,
+  getDisplayFormat: () => 'MMM D, YYYY',
   onDatesChange: noop,
   onFocusChange: noop,
   isOutsideRange: noop,

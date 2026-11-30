@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { Text, Box, Flex } from 'theme-ui';
-import { withTranslation } from 'react-i18next';
 import isEqual from 'lodash/isEqual';
 import map from 'lodash/map';
 import vizColors from '../../theme/primitives';
@@ -76,7 +75,11 @@ export const DeltaBar = React.memo(props => {
 DeltaBar.propTypes = {
   delta: PropTypes.number.isRequired,
   max: PropTypes.number.isRequired,
-  formatPercentage: PropTypes.func.isRequired,
+  formatPercentage: PropTypes.func,
 };
 
-export default withTranslation()(DeltaBar);
+DeltaBar.defaultProps = {
+  formatPercentage: value => String(Math.round(value * 100)),
+};
+
+export default DeltaBar;

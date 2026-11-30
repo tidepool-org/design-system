@@ -2,15 +2,16 @@ import React from 'react';
 import { Box, BoxProps } from 'theme-ui';
 import { colors, radii } from '../../theme/baseTheme';
 
-function NotificationIcon(props) {
+function NotificationIcon({ sx, ...props }) {
   return <Box
     className="notification-icon"
     ml={2}
     bg={colors.pinks[5]}
-    width="8px"
-    height="8px"
     sx={{
+      width: '8px',
+      height: '8px',
       borderRadius: radii.full,
+      ...sx,
     }}
     {...props}
   />;
