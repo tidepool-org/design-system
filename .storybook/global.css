@@ -1,0 +1,20 @@
+* {
+  box-sizing: border-box;
+}
+
+/* The app's body typography, so text that inherits from body renders as it does there. */
+body {
+  font-family: "Basis", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 20px;
+  color: #6d6d6d;
+}
+
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}

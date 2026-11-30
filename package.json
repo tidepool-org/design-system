@@ -1,0 +1,104 @@
+{
+  "name": "@tidepool/design-system",
+  "version": "0.1.0",
+  "description": "Tidepool's web design system: the theme-ui theme and the React components behind Tidepool Web.",
+  "license": "BSD-2-Clause",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "theme.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tidepool-org/design-system.git"
+  },
+  "homepage": "https://github.com/tidepool-org/design-system#readme",
+  "bugs": {
+    "url": "https://github.com/tidepool-org/design-system/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "24.15.0"
+  },
+  "packageManager": "yarn@3.6.4",
+  "scripts": {
+    "build": "rm -rf dist && yarn babel src --out-dir dist --copy-files --no-copy-ignored --ignore 'src/**/*.stories.js'",
+    "lint": "yarn eslint .",
+    "test": "TZ=UTC NODE_ENV=test yarn jest --verbose",
+    "storybook": "storybook dev -p 6006 --ci",
+    "build-storybook": "storybook build",
+    "prepublishOnly": "yarn install --immutable && yarn lint && yarn test && yarn build"
+  },
+  "dependencies": {
+    "@babel/runtime": "7.23.1",
+    "classnames": "2.3.2",
+    "lodash": "4.17.21",
+    "material-ui-popup-state": "1.9.3",
+    "react-dates": "21.8.0",
+    "react-select": "5.7.7",
+    "react-snap-carousel": "0.5.1"
+  },
+  "peerDependencies": {
+    "@emotion/react": "11.5.0",
+    "@emotion/styled": "11.3.0",
+    "@material-ui/core": "4.12.4",
+    "@material-ui/icons": "4.11.3",
+    "@material-ui/lab": "4.0.0-alpha.61",
+    "i18next": "23.6.0",
+    "moment": "2.29.4",
+    "prop-types": "15.8.1",
+    "react": "^16.14.0 || ^17 || ^18",
+    "react-dom": "^16.14.0 || ^17 || ^18",
+    "react-i18next": "13.3.1",
+    "theme-ui": "0.16.1"
+  },
+  "devDependencies": {
+    "@babel/cli": "7.23.0",
+    "@babel/core": "7.23.0",
+    "@babel/eslint-parser": "7.22.15",
+    "@babel/preset-env": "7.23.2",
+    "@babel/preset-react": "7.22.15",
+    "@emotion/babel-plugin": "11.3.0",
+    "@emotion/react": "11.5.0",
+    "@emotion/styled": "11.3.0",
+    "@material-ui/core": "4.12.4",
+    "@material-ui/icons": "4.11.3",
+    "@material-ui/lab": "4.0.0-alpha.61",
+    "@storybook/addon-a11y": "10.6.9",
+    "@storybook/addon-designs": "12.0.0",
+    "@storybook/addon-mcp": "10.6.9",
+    "@storybook/addon-webpack5-compiler-babel": "4.0.1",
+    "@storybook/react-webpack5": "10.6.9",
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "12.1.5",
+    "@testing-library/user-event": "14.6.1",
+    "@tidepool/viz": "1.61.0",
+    "eslint": "8.51.0",
+    "eslint-config-airbnb": "19.0.4",
+    "eslint-plugin-import": "2.28.1",
+    "eslint-plugin-jest-dom": "5.5.0",
+    "eslint-plugin-jsx-a11y": "6.7.1",
+    "eslint-plugin-lodash": "7.4.0",
+    "eslint-plugin-react": "7.33.2",
+    "eslint-plugin-react-hooks": "4.6.0",
+    "eslint-plugin-testing-library": "7.1.1",
+    "i18next": "23.6.0",
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "29.7.0",
+    "moment": "2.29.4",
+    "prop-types": "15.8.1",
+    "react": "16.14.0",
+    "react-dom": "16.14.0",
+    "react-i18next": "13.3.1",
+    "react-window-size-listener": "1.5.4",
+    "storybook": "10.6.9",
+    "theme-ui": "0.16.1"
+  },
+  "resolutions": {
+    "@emotion/react": "11.5.0",
+    "@emotion/styled": "11.3.0"
+  }
+}
