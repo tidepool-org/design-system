@@ -1,5 +1,3 @@
-export { default as colorPalette } from './theme/colorPalette';
-
 export { default as Accordion } from './components/Accordion/Accordion';
 export { default as Avatar } from './components/Avatar/Avatar';
 export { default as Banner } from './components/Banner/Banner';

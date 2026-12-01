@@ -49,7 +49,6 @@ const expectedExports = [
   'TextInput',
   'Title',
   'Toast',
-  'colorPalette',
 ];
 
 describe('package exports', () => {

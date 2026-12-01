@@ -13,6 +13,7 @@ This repository is public. Never add credentials, tokens, `.env` files, app conf
 - **Test single file**: `yarn test --testPathPattern="Dialog"` (matches pattern in file path)
 - **Storybook**: `yarn storybook` (port 6006)
 - **Build Storybook**: `yarn build-storybook`
+- **Figma definitions**: `yarn figma:definitions` prints the variables, text styles and effect styles the Figma library should hold, generated from `tokens/`; `yarn figma:definitions --verify <dump.json>` compares them with a dump read from the library and exits 1 on any difference
 
 **Notes:**
 - Node version: 24.15.0, Yarn version: 3.6.4
@@ -26,7 +27,17 @@ This repository is public. Never add credentials, tokens, `.env` files, app conf
 - `src/utils/` - Small helpers the components share
 - `__tests__/` - Jest tests (mirrors `src/` structure)
 - `theme.js` - Entry point for `@tidepool/design-system/theme`
+- `tokens/` - Design tokens in DTCG JSON, the source of the theme's colours, spacing, radii, type and shadows; `tokens/README.md` holds the format and naming rules
+- `tokens.js` - Entry point for `@tidepool/design-system/tokens`: the colour primitives `system`, `bgChart` and their merge
+- `scripts/` - Node scripts run from `package.json`, such as `tokens-to-figma.js`
+- `figma/` - What describes the Figma side: `library.json` holds the library's file key and name, never a branch key or an access token
 - `.storybook/` - Storybook config: the theme decorator, fonts and body typography for every story
+
+## Tokens
+
+- Colours and the scale values (spacing, radii, font sizes, weights, line heights, fonts, shadows) are changed in `tokens/*.tokens.json`, never in JS. `src/theme/tokens.js` reads them into the theme.
+- A changed value also changes `__tests__/theme/baseTheme.fixture.json`, which records the whole theme; update both in the same pull request.
+- A value with no token stays a literal in its component until a token is proposed for it; `tokens/README.md` lists the known ones.
 
 ## Stories
 

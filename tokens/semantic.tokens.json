@@ -1,0 +1,183 @@
+{
+  "primary": {
+    "$type": "color",
+    "background": { "$value": "{system.white}" },
+    "purpleMedium": { "$value": "{system.indigo30}" },
+    "purpleDark": { "$value": "{system.purple90}" },
+    "purpleBright": { "$value": "{system.indigo30}" },
+    "blueGreyDark": { "$value": "{system.blue50}" },
+    "blueGreyMedium": { "$value": "{system.blue30}" },
+    "blueGreyLight": { "$value": "{system.blueGray50}" },
+    "blueGrey": { "$value": "{system.blueGray30}" }
+  },
+  "neutrals": {
+    "$type": "color",
+    "white": { "$value": "{system.white}" },
+    "lightestGrey": { "$value": "{system.gray00}" },
+    "lightGrey": { "$value": "{system.gray10}" },
+    "mediumGrey": { "$value": "{system.gray30}" },
+    "darkGrey": { "$value": "{system.gray50}" },
+    "black": { "$value": "{system.black}" }
+  },
+  "extended": {
+    "$type": "color",
+    "grays": {
+      "1": { "$value": "{system.gray10}" }
+    },
+    "indigos": {
+      "5": { "$value": "{system.indigo30}" },
+      "11": { "$value": "{system.indigo30}" }
+    }
+  },
+  "bg": {
+    "$type": "color",
+    "veryLow": { "$value": "{bgChart.veryLow}" },
+    "low": { "$value": "{bgChart.low}" },
+    "anyLow": { "$value": "#F19181" },
+    "target": { "$value": "{bgChart.target}" },
+    "high": { "$value": "{bgChart.high}" },
+    "anyHigh": { "$value": "#B69CE2" },
+    "veryHigh": { "$value": "{bgChart.veryHigh}" },
+    "extremeHigh": { "$value": "#5438A3" }
+  },
+  "border": {
+    "$type": "color",
+    "focus": { "$value": "#4C9AFF" },
+    "default": { "$value": "{system.gray10}" },
+    "divider": { "$value": "{system.gray00}" },
+    "dividerDark": { "$value": "{system.gray10}" },
+    "modal": { "$value": "{system.gray00}" },
+    "inputLight": { "$value": "{system.gray10}" },
+    "inputDark": { "$value": "{system.blueGray30}" }
+  },
+  "brand": {
+    "$type": "color",
+    "dexcom": { "$value": "#56A846" }
+  },
+  "feedback": {
+    "$type": "color",
+    "info": { "$value": "{system.indigo30}" },
+    "warning": { "$value": "{system.gold50}" },
+    "danger": { "$value": "{system.red30}" },
+    "success": { "$value": "{system.green50}" }
+  },
+  "banner": {
+    "$type": "color",
+    "info": {
+      "action": {
+        "bg": { "$value": "{system.indigo30}" },
+        "text": { "$value": "{system.white}" }
+      },
+      "bg": { "$value": "#2A1948" },
+      "closeIcon": { "$value": "{system.white}" },
+      "icon": { "$value": "{system.indigo30}" },
+      "message": { "$value": "{system.white}" },
+      "messageLink": { "$value": "{primary.purpleLight}" }
+    },
+    "warning": {
+      "action": {
+        "bg": { "$value": "#2A1948" },
+        "text": { "$value": "{system.white}" }
+      },
+      "bg": { "$value": "{system.gold05}" },
+      "closeIcon": { "$value": "{system.blue50}" },
+      "icon": { "$value": "{system.gold30}" },
+      "message": { "$value": "#2A1948" },
+      "messageLink": { "$value": "{system.indigo30}" }
+    },
+    "danger": {
+      "action": {
+        "bg": { "$value": "#2A1948" },
+        "text": { "$value": "{system.white}" }
+      },
+      "bg": { "$value": "#FFEEEC" },
+      "closeIcon": { "$value": "{system.blue50}" },
+      "icon": { "$value": "{system.red30}" },
+      "message": { "$value": "#2A1948" },
+      "messageLink": { "$value": "{system.indigo30}" }
+    },
+    "success": {
+      "action": {
+        "bg": { "$value": "#2A1948" },
+        "text": { "$value": "{system.white}" }
+      },
+      "bg": { "$value": "#EBFBF0" },
+      "closeIcon": { "$value": "{system.blue50}" },
+      "icon": { "$value": "{system.green30}" },
+      "message": { "$value": "#2A1948" },
+      "messageLink": { "$value": "{system.indigo30}" }
+    }
+  },
+  "stat": {
+    "$type": "color",
+    "border": { "$value": "#75849F" },
+    "text": { "$value": "#727375" }
+  },
+  "status": {
+    "$type": "color",
+    "pending": {
+      "0": { "$value": "#E2FFEE" },
+      "1": { "$value": "#006644" }
+    },
+    "declined": {
+      "0": { "$value": "#FFECEE" },
+      "1": { "$value": "{system.red50}" }
+    }
+  },
+  "tab": {
+    "$type": "color",
+    "primary": { "$value": "{system.blueGray30}" },
+    "disabled": { "$value": "#A5ADBA" },
+    "selected": { "$value": "{system.indigo30}" }
+  },
+  "text": {
+    "$type": "color",
+    "link": { "$value": "{system.indigo30}" },
+    "primary": { "$value": "{system.blue50}" },
+    "primaryGrey": { "$value": "{system.blueGray30}" },
+    "primaryDisabled": { "$value": "#A5ADBA" },
+    "primarySubdued": { "$value": "{system.blue30}" }
+  },
+  "shadows": {
+    "$type": "shadow",
+    "focus": {
+      "$value": { "color": "{border.focus}", "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "2px" }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "headline": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.4}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.2}" }
+    },
+    "subheading": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.2}", "fontWeight": "{fontWeights.medium}", "lineHeight": "{lineHeights.4}" }
+    },
+    "title": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.4}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.3}" }
+    },
+    "mediumTitle": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.3}", "fontWeight": "{fontWeights.medium}", "lineHeight": "{lineHeights.3}" }
+    },
+    "body0": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.0}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.2}" }
+    },
+    "body1": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.1}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.3}" }
+    },
+    "body2": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.2}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.3}" }
+    },
+    "paragraph0": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.0}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.2}" }
+    },
+    "paragraph1": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.1}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.2}" }
+    },
+    "paragraph2": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.2}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.3}" }
+    },
+    "caption": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.0}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.4}" }
+    }
+  }
+}

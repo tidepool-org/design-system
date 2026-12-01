@@ -1,12 +1,14 @@
 {
   "name": "@tidepool/design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tidepool's web design system: the theme-ui theme and the React components behind Tidepool Web.",
   "license": "BSD-2-Clause",
   "main": "dist/index.js",
   "files": [
     "dist",
-    "theme.js"
+    "theme.js",
+    "tokens",
+    "tokens.js"
   ],
   "repository": {
     "type": "git",
@@ -29,6 +31,7 @@
     "test": "TZ=UTC NODE_ENV=test yarn jest --verbose",
     "storybook": "storybook dev -p 6006 --ci",
     "build-storybook": "storybook build",
+    "figma:definitions": "node scripts/tokens-to-figma.js",
     "prepublishOnly": "yarn install --immutable && yarn lint && yarn test && yarn build"
   },
   "dependencies": {
