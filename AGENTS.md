@@ -31,6 +31,7 @@ This repository is public. Never add credentials, tokens, `.env` files, app conf
 - `tokens.js` - Entry point for `@tidepool/design-system/tokens`: the colour primitives `system`, `bgChart` and their merge
 - `scripts/` - Node scripts run from `package.json`, such as `tokens-to-figma.js`
 - `figma/` - What describes the Figma side: `library.json` holds the library's file key and name, never a branch key or an access token
+- `skills/<name>/SKILL.md` - Agent skills for this repo; `sync-figma` brings the Figma library in line with `tokens/`
 - `.storybook/` - Storybook config: the theme decorator, fonts and body typography for every story
 
 ## Tokens
