@@ -1810,6 +1810,20 @@
         "fontSize": 2,
         "lineHeight": 4
       },
+      "subheadingBold": {
+        "fontWeight": "bold",
+        "fontFamily": "default",
+        "color": "text.primary",
+        "fontSize": 2,
+        "lineHeight": 4
+      },
+      "subheadingRegular": {
+        "fontWeight": "regular",
+        "fontFamily": "default",
+        "color": "text.primary",
+        "fontSize": 2,
+        "lineHeight": 4
+      },
       "title": {
         "fontWeight": "regular",
         "fontFamily": "default",
@@ -1834,6 +1848,22 @@
       },
       "body1": {
         "fontWeight": "regular",
+        "fontFamily": "default",
+        "color": "text.primary",
+        "display": "block",
+        "fontSize": 1,
+        "lineHeight": 3
+      },
+      "body1Medium": {
+        "fontWeight": "medium",
+        "fontFamily": "default",
+        "color": "text.primary",
+        "display": "block",
+        "fontSize": 1,
+        "lineHeight": 3
+      },
+      "body1Bold": {
+        "fontWeight": "bold",
         "fontFamily": "default",
         "color": "text.primary",
         "display": "block",

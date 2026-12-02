@@ -152,6 +152,12 @@
     "subheading": {
       "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.2}", "fontWeight": "{fontWeights.medium}", "lineHeight": "{lineHeights.4}" }
     },
+    "subheadingBold": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.2}", "fontWeight": "{fontWeights.bold}", "lineHeight": "{lineHeights.4}" }
+    },
+    "subheadingRegular": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.2}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.4}" }
+    },
     "title": {
       "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.4}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.3}" }
     },
@@ -163,6 +169,12 @@
     },
     "body1": {
       "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.1}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.3}" }
+    },
+    "body1Medium": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.1}", "fontWeight": "{fontWeights.medium}", "lineHeight": "{lineHeights.3}" }
+    },
+    "body1Bold": {
+      "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.1}", "fontWeight": "{fontWeights.bold}", "lineHeight": "{lineHeights.3}" }
     },
     "body2": {
       "$value": { "fontFamily": "{fonts.default}", "fontSize": "{fontSizes.2}", "fontWeight": "{fontWeights.regular}", "lineHeight": "{lineHeights.3}" }
