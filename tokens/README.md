@@ -22,7 +22,7 @@ A token's name is the key the theme uses in code, under a group named after the 
 
 | Group | Where it appears in the theme |
 |---|---|
-| `system`, `bgChart` | `colors.<name>`; these are the palette `@tidepool/viz` used to define |
+| `system`, `bgChart` | `colors.<name>`; the palette copied from viz's `src/colors.js` |
 | `primary`, `secondary`, `neutrals`, `extended` | `colors.<name>`; the old colour palette's groups, flattened into `colors` |
 | `bg`, `border`, `brand`, `feedback`, `banner`, `stat`, `status`, `tab`, `text` | `colors.<group>.<name>`, nested as in the theme |
 | `space`, `radii`, `fontSizes`, `fontWeights`, `lineHeights`, `fonts`, `shadows` | the theme scale of the same name |

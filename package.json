@@ -78,7 +78,6 @@
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "12.1.5",
     "@testing-library/user-event": "14.6.1",
-    "@tidepool/viz": "1.61.0",
     "eslint": "8.51.0",
     "eslint-config-airbnb": "19.0.4",
     "eslint-plugin-import": "2.28.1",

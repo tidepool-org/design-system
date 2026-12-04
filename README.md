@@ -76,7 +76,7 @@ To let an app try a branch before it merges, publish a prerelease from that bran
 
 ## Where the code came from
 
-The theme was copied from [blip](https://github.com/tidepool-org/blip) at commit `bcb4a3571` (`app/themes`), and its colour primitives from [viz](https://github.com/tidepool-org/viz) at `v1.61.0`, commit `1c4170f12` (`src/colors.js`). Their values now live in `tokens/`. Two tests guard them: the primitives equal the colours `@tidepool/viz` exports, and the theme equals `__tests__/theme/baseTheme.fixture.json`, captured from blip at that commit.
+The theme was copied from [blip](https://github.com/tidepool-org/blip) at commit `bcb4a3571` (`app/themes`), and its colour primitives from [viz](https://github.com/tidepool-org/viz) at `v1.61.0`, commit `1c4170f12` (`src/colors.js`). Their values now live in `tokens/`. A test guards the theme: it equals `__tests__/theme/baseTheme.fixture.json`, captured from blip at that commit.
 
 ## License
 
