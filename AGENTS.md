@@ -14,6 +14,7 @@ This repository is public. Never add credentials, tokens, `.env` files, app conf
 - **Storybook**: `yarn storybook` (port 6006)
 - **Build Storybook**: `yarn build-storybook`
 - **Figma definitions**: `yarn figma:definitions` prints the variables, text styles and effect styles the Figma library should hold, generated from `tokens/`; `yarn figma:definitions --verify <dump.json>` compares them with a dump read from the library and exits 1 on any difference
+- **Figma staleness**: `yarn figma:status` lists each component as current, stale, not in Figma, removed in code or excluded; `yarn figma:check` exits 1 unless every one is current
 
 **Notes:**
 - Node version: 24.15.0, Yarn version: 3.6.4
@@ -30,8 +31,8 @@ This repository is public. Never add credentials, tokens, `.env` files, app conf
 - `tokens/` - Design tokens in DTCG JSON, the source of the theme's colours, spacing, radii, type and shadows; `tokens/README.md` holds the format and naming rules
 - `tokens.js` - Entry point for `@tidepool/design-system/tokens`: the colour primitives `system`, `bgChart` and their merge
 - `scripts/` - Node scripts run from `package.json`, such as `tokens-to-figma.js`
-- `figma/` - What describes the Figma side: `library.json` holds the library's file key and name, never a branch key or an access token
-- `skills/<name>/SKILL.md` - Agent skills for this repo; `sync-figma` brings the Figma library in line with `tokens/`
+- `figma/` - What describes the Figma side: `library.json` holds the library's file key and name, never a branch key or an access token; `registry.json` records each component's Figma component set and the source version it was built from, and only `scripts/figma-registry.js stamp` writes its `hash`, `version` and `date`
+- `skills/<name>/SKILL.md` - Agent skills for this repo; `sync-figma` brings the Figma library in line with `tokens/` and with the components' stories
 - `.storybook/` - Storybook config: the theme decorator, fonts and body typography for every story
 
 ## Tokens

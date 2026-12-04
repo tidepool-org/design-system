@@ -20,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A pull request is checked out as its merge commit; the first parent is the base.
+          fetch-depth: 2
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -28,6 +31,27 @@ jobs:
       - run: yarn install --immutable
       - run: yarn lint
       - run: yarn test
+      - name: Report the Figma sets that are behind the code
+        # Reports only: code may be ahead of the Figma library until someone runs the sync.
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            title='Figma will need a sync for'
+            rows=$(git diff --name-only HEAD^1 HEAD \
+              | xargs -d '\n' node scripts/figma-registry.js status --changed \
+              | grep -v ': current$' || true)
+          else
+            title='Figma is behind the code for'
+            rows=$(node scripts/figma-registry.js status | grep -Ev ': (current|excluded)$' || true)
+          fi
+          if [ -n "$rows" ]; then
+            {
+              echo "### $title"
+              echo
+              echo "$rows" | sed 's/^/- /'
+              echo
+              echo 'The `sync-figma` skill brings the library up to date; see the README.'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
       - run: yarn build
       - run: yarn build-storybook
         env:

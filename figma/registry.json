@@ -1,0 +1,119 @@
+{
+  "components": {
+    "Button": {
+      "figma": {
+        "name": "button",
+        "key": "9e8a9480cb763fdf9904261be6a5a9e64549d11e",
+        "nodeId": "5:54"
+      },
+      "stories": [
+        "buttons--primary",
+        "buttons--secondary",
+        "buttons--tertiary",
+        "buttons--text",
+        "buttons--filter",
+        "buttons--chip",
+        "buttons--icon",
+        "buttons--large"
+      ],
+      "themeFiles": [
+        "src/theme/base/buttons.js"
+      ]
+    },
+    "Checkbox": {
+      "figma": {
+        "name": "Checkbox",
+        "key": "9e8391c3dd0bd2bf7d10bc83e14637b126ec7094",
+        "nodeId": "7:28"
+      },
+      "stories": [
+        "checkbox--checkbox-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/inputs.js"
+      ]
+    },
+    "Dialog": {
+      "figma": {
+        "name": "dialog",
+        "key": "0f727218e88bf05ca839fcb3d2b2aefb217622a4",
+        "nodeId": "9:48"
+      },
+      "stories": [
+        "dialogs--dialog-story"
+      ],
+      "themeFiles": []
+    },
+    "FontStyles": {
+      "excluded": "Text components; the library's text styles are their counterpart"
+    },
+    "Icon": {
+      "figma": {
+        "name": "icon",
+        "key": "e0a5f61c3c916cd2375fa71e8006269205321199",
+        "nodeId": "4:17"
+      },
+      "stories": [
+        "icons--default",
+        "icons--button"
+      ],
+      "themeFiles": [
+        "src/theme/base/icons.js"
+      ]
+    },
+    "InputStyles": {
+      "excluded": "A styling wrapper around react-dates, not exported; DatePicker shows it"
+    },
+    "Pill": {
+      "figma": {
+        "name": "pill",
+        "key": "90ff4cfd3cc8ed849f2fdda732a68572e01b5c5f",
+        "nodeId": "7:6"
+      },
+      "stories": [
+        "pill--pill-story"
+      ],
+      "themeFiles": []
+    },
+    "TextLink": {
+      "figma": {
+        "name": "link",
+        "key": "5cac1527c4ebb4c765815f5c439a0ef74af0eefc",
+        "nodeId": "7:9"
+      },
+      "source": [
+        "src/theme/TextLink.stories.js"
+      ],
+      "stories": [
+        "text-link--text-link-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/links.js"
+      ]
+    },
+    "Toast": {
+      "figma": {
+        "name": "Toast",
+        "key": "9fc447e8736f83545800cf1a2106c298c5d75d93",
+        "nodeId": "2067:64"
+      },
+      "stories": [
+        "toasts--toasts"
+      ],
+      "themeFiles": [
+        "src/theme/base/toasts.js"
+      ]
+    },
+    "Toggle": {
+      "source": [
+        "src/theme/Toggle.stories.js"
+      ],
+      "stories": [
+        "toggle--toggle-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/forms.js"
+      ]
+    }
+  }
+}

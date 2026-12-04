@@ -58,6 +58,27 @@ The theme's colours, spacing, radii, type and shadows are design tokens, JSON fi
 
 The colour primitives are also exported on their own, for code that does not use the theme: `require('@tidepool/design-system/tokens')` gives `system`, `bgChart` and their merge as the default export.
 
+## Keep the Figma library in step
+
+The Figma library, named in `figma/library.json`, follows this repo; it is never the source. `figma/registry.json` records, for each component, its component set in the library and the version of the source that set was built from.
+
+```sh
+yarn figma:status   # each component: current, stale, not in Figma, removed in code or excluded
+yarn figma:check    # the same, and fails unless every component is current
+```
+
+A component is stale when its code, its stories or the theme variant files it lists have changed since its set was built. Token changes do not make a component stale: they reach Figma as variables, which `yarn figma:definitions --verify` checks.
+
+CI reports the same states and never fails on them. A pull request's job summary names the components it changes whose sets will need a sync; each merge to `main` lists every component whose set is behind.
+
+Figma has no unattended way to write, so a person brings the library up to date. Anyone with edit access to the library can do it, designers included, by running the [`sync-figma`](skills/sync-figma/SKILL.md) skill in a coding agent that has the Figma MCP server connected:
+
+1. The skill reads the stories and the library, and shows a plan in plain language.
+1. On approval it writes to a branch of the library, binds every value it can to the library's variables and styles, and compares each variant with its story.
+1. It stamps `figma/registry.json` for the components that passed.
+1. A designer reviews and merges the branch, and the library is published.
+1. The stamped registry is merged here through a pull request.
+
 ## Storybook
 
 Every pull request is linted, tested and built by GitHub Actions, and its Storybook is published as a preview; the workflow comments the preview's URL on the pull request and removes the preview when the pull request closes. The default branch's Storybook is published at the repository's GitHub Pages URL.

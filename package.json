@@ -32,6 +32,8 @@
     "storybook": "storybook dev -p 6006 --ci",
     "build-storybook": "storybook build",
     "figma:definitions": "node scripts/tokens-to-figma.js",
+    "figma:status": "node scripts/figma-registry.js status",
+    "figma:check": "node scripts/figma-registry.js status --check",
     "prepublishOnly": "yarn install --immutable && yarn lint && yarn test && yarn build"
   },
   "dependencies": {
