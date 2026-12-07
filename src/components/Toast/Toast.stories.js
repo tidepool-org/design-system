@@ -59,7 +59,7 @@ export const Toasts = {
   parameters: {
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/file/ey1CgC9MYEsx1DQhpZiyMg/Prescription-Flow-v1?node-id=254%3A2',
+      url: 'https://www.figma.com/design/v6Oq70QLGZz4zUUQaercbs/Tidepool-Web---DESIGN-SYSTEM?node-id=2067-64',
     },
   },
 };

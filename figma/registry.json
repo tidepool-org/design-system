@@ -18,7 +18,10 @@
       ],
       "themeFiles": [
         "src/theme/base/buttons.js"
-      ]
+      ],
+      "hash": "512b43d9eb6f9421c314600cf5a5022e14d74f350b60b638954c8f04abefb41a",
+      "version": "0.3.0",
+      "date": "2026-12-04"
     },
     "Checkbox": {
       "figma": {
@@ -31,7 +34,10 @@
       ],
       "themeFiles": [
         "src/theme/base/inputs.js"
-      ]
+      ],
+      "hash": "4f68531a19bde3bae64d59def77454667a51780c0e28ac3f7704c7edcd49ed74",
+      "version": "0.3.0",
+      "date": "2026-12-07"
     },
     "Dialog": {
       "figma": {
@@ -42,7 +48,10 @@
       "stories": [
         "dialogs--dialog-story"
       ],
-      "themeFiles": []
+      "themeFiles": [],
+      "hash": "81757f52352f5b87e1ab810c0b225ca61a3a1bd902f2ebd8c2b77d3fdbe0ea04",
+      "version": "0.3.0",
+      "date": "2026-12-04"
     },
     "FontStyles": {
       "excluded": "Text components; the library's text styles are their counterpart"
@@ -59,7 +68,10 @@
       ],
       "themeFiles": [
         "src/theme/base/icons.js"
-      ]
+      ],
+      "hash": "25df95ac476f0408fddd0a7d4d001121f6e1e7714ebc335cde5d2bc298754dd9",
+      "version": "0.3.0",
+      "date": "2026-12-04"
     },
     "InputStyles": {
       "excluded": "A styling wrapper around react-dates, not exported; DatePicker shows it"
@@ -73,7 +85,10 @@
       "stories": [
         "pill--pill-story"
       ],
-      "themeFiles": []
+      "themeFiles": [],
+      "hash": "6d01e89d56364336709718f5c8434cbff689a7f7c921a9e77541c59f6446a0b2",
+      "version": "0.3.0",
+      "date": "2026-12-04"
     },
     "TextLink": {
       "figma": {
@@ -89,7 +104,10 @@
       ],
       "themeFiles": [
         "src/theme/base/links.js"
-      ]
+      ],
+      "hash": "10967f86b43c210dcbc6905c46d0576048c2b8a7e4f04248cbdda4ef14cd3e3e",
+      "version": "0.3.0",
+      "date": "2026-12-04"
     },
     "Toast": {
       "figma": {
@@ -102,7 +120,10 @@
       ],
       "themeFiles": [
         "src/theme/base/toasts.js"
-      ]
+      ],
+      "hash": "4ae97e84fdd8697068d9fdf09d63edd33fe54ad538c189e2b61b1a9304048a11",
+      "version": "0.3.0",
+      "date": "2026-12-04"
     },
     "Toggle": {
       "source": [
