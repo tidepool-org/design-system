@@ -8,6 +8,12 @@ const placeholderBanner = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="
 export default {
   title: 'Container',
   component: Container,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/v6Oq70QLGZz4zUUQaercbs/Tidepool-Web---DESIGN-SYSTEM?node-id=2149-588',
+    },
+  },
   args: {
     variant: 'mediumBordered',
     showBannerImage: true,

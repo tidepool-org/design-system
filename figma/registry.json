@@ -1,5 +1,51 @@
 {
   "components": {
+    "Accordion": {
+      "figma": {
+        "name": "Accordion",
+        "key": "91d6517c3aa35e50d915229464c1b7f2a1b93727",
+        "nodeId": "2149:616"
+      },
+      "stories": [
+        "accordion--accordion-story"
+      ],
+      "themeFiles": [],
+      "hash": "95e2f9e06225a04738e0bfd5c7a24f5c93aebe441578ca65d31fdfc5cc812736",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "Avatar": {
+      "figma": {
+        "name": "Avatar",
+        "key": "5f5a9c7124b2e2c7315e37f02666c2193078589d",
+        "nodeId": "2149:185"
+      },
+      "stories": [
+        "avatar--avatar-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/avatars.js"
+      ],
+      "hash": "2afacca6e2c5263d2670e79444e14eef141e29b719de0288f6d75e5374fd28d9",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "Banner": {
+      "figma": {
+        "name": "Banner",
+        "key": "396503b9b06dd120bf20b8a89086892a30193096",
+        "nodeId": "2149:313"
+      },
+      "stories": [
+        "banner--banner-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/banners.js"
+      ],
+      "hash": "d09df39ff02e6399d2339b207d59ec5885ca222aa01d9057af94ae64ab77ca27",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
     "Button": {
       "figma": {
         "name": "button",
@@ -23,6 +69,23 @@
       "version": "0.3.0",
       "date": "2026-12-04"
     },
+    "Card": {
+      "figma": {
+        "name": "Card",
+        "key": "800926f1725a3729eb53c367d124c0ef8994b191",
+        "nodeId": "2149:326"
+      },
+      "stories": [
+        "cards--cards",
+        "cards--horizontal-cards"
+      ],
+      "themeFiles": [
+        "src/theme/base/containers.js"
+      ],
+      "hash": "8aca5783547ee0cce54044dd767f4aead64c9e5ab91cebdd09122fcb94206e4e",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
     "Checkbox": {
       "figma": {
         "name": "Checkbox",
@@ -37,6 +100,40 @@
       ],
       "hash": "4f68531a19bde3bae64d59def77454667a51780c0e28ac3f7704c7edcd49ed74",
       "version": "0.3.0",
+      "date": "2026-12-07"
+    },
+    "Container": {
+      "figma": {
+        "name": "Container",
+        "key": "3519ae11b53bc4d04c5234c18db387cee3014017",
+        "nodeId": "2149:588"
+      },
+      "stories": [
+        "container--default",
+        "container--with-title-and-actions",
+        "container--without-banner-image"
+      ],
+      "themeFiles": [
+        "src/theme/base/containers.js"
+      ],
+      "hash": "0510c8092bc86784d7c4ad309c848b2c8ecbf5cfb711a2cad720d64471aefc0e",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "DeltaBar": {
+      "figma": {
+        "name": "DeltaBar",
+        "key": "d429ffb73a4aab581153dd1d338679999e1dd316",
+        "nodeId": "2149:207"
+      },
+      "stories": [
+        "delta-bar--positive-delta",
+        "delta-bar--negative-delta",
+        "delta-bar--zero-delta"
+      ],
+      "themeFiles": [],
+      "hash": "b7536c1601a253ce32642e12ffbaae5aed386c8b233da4114e6ce1a373b066dd",
+      "version": "0.4.0",
       "date": "2026-12-07"
     },
     "Dialog": {
@@ -109,6 +206,20 @@
         "src/theme/base/inputs.js"
       ],
       "hash": "ca80893b5cbb49adb3072ca6e173ec15a1a220073ce9bacca986a1bb115e103c",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "NotificationIcon": {
+      "figma": {
+        "name": "NotificationIcon",
+        "key": "9054fa2ef6a16f8d71b4e87b5790a4bf8773cc41",
+        "nodeId": "2149:179"
+      },
+      "stories": [
+        "notification-icon--default"
+      ],
+      "themeFiles": [],
+      "hash": "4aa26fecb413624ab057ccaf64601ee07364079e035a3c5ddaae4bf59a57cb4a",
       "version": "0.4.0",
       "date": "2026-12-07"
     },
