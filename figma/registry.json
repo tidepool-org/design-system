@@ -56,6 +56,21 @@
     "FontStyles": {
       "excluded": "Text components; the library's text styles are their counterpart"
     },
+    "HoverButton": {
+      "figma": {
+        "name": "HoverButton",
+        "key": "f3c9d73d9bfab878eaee55956858ed3aadc11c4d",
+        "nodeId": "2134:212"
+      },
+      "stories": [
+        "hover-button--default",
+        "hover-button--hide-children-on-hover"
+      ],
+      "themeFiles": [],
+      "hash": "0b2b17429696e1274c69c5a1da5ad39bc2352eee1ec73c354ab960595496c85a",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
     "Icon": {
       "figma": {
         "name": "icon",
@@ -110,6 +125,76 @@
       "hash": "6d01e89d56364336709718f5c8434cbff689a7f7c921a9e77541c59f6446a0b2",
       "version": "0.3.0",
       "date": "2026-12-04"
+    },
+    "Popover": {
+      "figma": {
+        "name": "Popover",
+        "key": "8c4b8dbbbb5e8ca78cd4e03ab1e47bcb0bfcd568",
+        "nodeId": "2132:195"
+      },
+      "stories": [
+        "popovers--simple",
+        "popovers--filter-menu",
+        "popovers--jump-menu",
+        "popovers--action-list"
+      ],
+      "themeFiles": [],
+      "hash": "77752edda8965653dfad7e863eba16d66d0b2728b976f351ec6a5685a6598808",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "PopoverElement": {
+      "figma": {
+        "name": "PopoverElement",
+        "key": "40f837c7f182249cdd5b921a2b4ccf772b418f6d",
+        "nodeId": "2134:173"
+      },
+      "stories": [
+        "popover-element--closed",
+        "popover-element--open",
+        "popover-element--hover-closed",
+        "popover-element--hover-open",
+        "popover-element--disabled"
+      ],
+      "themeFiles": [],
+      "hash": "88ef710006d64d59eba21b48bf4f70caf390ec54f19181e71ba370ad409e2a57",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "PopoverLabel": {
+      "figma": {
+        "name": "PopoverLabel",
+        "key": "c4e6604c8da53310b42cc77c092d65e4dd2e734b",
+        "nodeId": "2133:158"
+      },
+      "stories": [
+        "popover-label--closed",
+        "popover-label--open",
+        "popover-label--hover-closed",
+        "popover-label--hover-open"
+      ],
+      "themeFiles": [],
+      "hash": "dc75f336669f635c6358862db4e2ba4ec590e6d170eaa0fc84375b80949b08af",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "PopoverMenu": {
+      "figma": {
+        "name": "moreDropdown",
+        "key": "de011d407834ea3594f6dda455a6ec80a5f4455e",
+        "nodeId": "2134:253"
+      },
+      "stories": [
+        "popover-menu--closed",
+        "popover-menu--open",
+        "popover-menu--item-states"
+      ],
+      "themeFiles": [
+        "src/theme/base/icons.js"
+      ],
+      "hash": "d0a6fbd22198c5186873e43366f3311a12e93880fd5db23e54f23615f1ea33bf",
+      "version": "0.4.0",
+      "date": "2026-12-07"
     },
     "RadioGroup": {
       "figma": {

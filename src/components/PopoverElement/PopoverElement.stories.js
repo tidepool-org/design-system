@@ -10,6 +10,12 @@ import { Paragraph1 } from '../FontStyles/FontStyles';
 export default {
   title: 'Popover Element',
   component: PopoverElement,
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/v6Oq70QLGZz4zUUQaercbs/Tidepool-Web---DESIGN-SYSTEM?node-id=2134-173',
+    },
+  },
 };
 
 const popoverContent = (
