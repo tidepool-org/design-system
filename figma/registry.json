@@ -76,6 +76,27 @@
     "InputStyles": {
       "excluded": "A styling wrapper around react-dates, not exported; DatePicker shows it"
     },
+    "MultiSelect": {
+      "figma": {
+        "name": "MultiSelect",
+        "key": "b9f940fb12a34fc3f2eb4278458ac15cbe601eb4",
+        "nodeId": "2101:394"
+      },
+      "stories": [
+        "multi-select--default",
+        "multi-select--with-selection",
+        "multi-select--required",
+        "multi-select--with-error",
+        "multi-select--disabled",
+        "multi-select--menu-open"
+      ],
+      "themeFiles": [
+        "src/theme/base/inputs.js"
+      ],
+      "hash": "ca80893b5cbb49adb3072ca6e173ec15a1a220073ce9bacca986a1bb115e103c",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
     "Pill": {
       "figma": {
         "name": "pill",
@@ -89,6 +110,72 @@
       "hash": "6d01e89d56364336709718f5c8434cbff689a7f7c921a9e77541c59f6446a0b2",
       "version": "0.3.0",
       "date": "2026-12-04"
+    },
+    "RadioGroup": {
+      "figma": {
+        "name": "radioButton",
+        "key": "af0099baf0d343fc7105963ef8291a82c839c99d",
+        "nodeId": "2099:183"
+      },
+      "stories": [
+        "radios--radio-group-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/inputs.js"
+      ],
+      "hash": "c52ffe150d96282140531d29bb3bc2928988a0a3a94fb8dfc0f86d3185654e07",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "Select": {
+      "figma": {
+        "name": "Select",
+        "key": "356b2faa98cfdb669c579ef1bbbf8305d5e513b2",
+        "nodeId": "2101:178"
+      },
+      "stories": [
+        "selects--simple"
+      ],
+      "themeFiles": [
+        "src/theme/base/inputs.js"
+      ],
+      "hash": "524100ecc2955566246d36aab13e3fb6692a2e63aee6048bceaca5f07b996f4d",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "Tag": {
+      "figma": {
+        "name": "Tag",
+        "key": "ffa7a238434951e0c9280363570533d90381b68b",
+        "nodeId": "2098:28"
+      },
+      "stories": [
+        "tag--tag-story",
+        "tag--tag-list-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/tags.js"
+      ],
+      "hash": "00d1d267eaae7030aa5e9d9d0318362940a47ab6c0cbc2403cffa021b0e5d00e",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "TextInput": {
+      "figma": {
+        "name": "textField",
+        "key": "d1f7f962127e8e96c3c6127fe4d59b883d38d803",
+        "nodeId": "2100:320"
+      },
+      "stories": [
+        "text-input--basic-input",
+        "text-input--number-input"
+      ],
+      "themeFiles": [
+        "src/theme/base/inputs.js"
+      ],
+      "hash": "c03a4a33c76d1e3387640fcf6740744b56dad2e544b3a94939e66a74f26072f6",
+      "version": "0.4.0",
+      "date": "2026-12-07"
     },
     "TextLink": {
       "figma": {
@@ -126,6 +213,11 @@
       "date": "2026-12-04"
     },
     "Toggle": {
+      "figma": {
+        "name": "Toggle",
+        "key": "92e1f726c154c60f5a2d98ba093e8596459bbdd8",
+        "nodeId": "2097:32"
+      },
       "source": [
         "src/theme/Toggle.stories.js"
       ],
@@ -134,7 +226,10 @@
       ],
       "themeFiles": [
         "src/theme/base/forms.js"
-      ]
+      ],
+      "hash": "e538c69b08dd5e26596811d3cc614f0079b11fcaf8dfaa332e1fc7a163847a29",
+      "version": "0.4.0",
+      "date": "2026-12-07"
     }
   }
 }

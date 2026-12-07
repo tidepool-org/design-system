@@ -32,7 +32,7 @@ export const TagStory = {
   parameters: {
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/file/rfBq3NoLo1w5Glz2AohmCF/Pop-Health-Release-1.1',
+      url: 'https://www.figma.com/design/v6Oq70QLGZz4zUUQaercbs/Tidepool-Web---DESIGN-SYSTEM?node-id=2098-28',
     },
   },
 };
@@ -90,7 +90,7 @@ export const TagListStory = {
   parameters: {
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/file/rfBq3NoLo1w5Glz2AohmCF/Pop-Health-Release-1.1',
+      url: 'https://www.figma.com/design/v6Oq70QLGZz4zUUQaercbs/Tidepool-Web---DESIGN-SYSTEM?node-id=2098-47',
     },
   },
 };
