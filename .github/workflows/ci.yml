@@ -31,6 +31,8 @@ jobs:
       - run: yarn install --immutable
       - run: yarn lint
       - run: yarn test
+      - name: Parse the Code Connect templates
+        run: yarn figma connect parse --exit-on-unreadable-files --skip-update-check > /dev/null
       - name: Report the Figma sets that are behind the code
         # Reports only: code may be ahead of the Figma library until someone runs the sync.
         run: |
@@ -50,7 +52,7 @@ jobs:
               echo "$rows" | sed 's/^/- /'
               echo
               echo 'The `sync-figma` skill brings the library up to date; see the README.'
-            } >> "$GITHUB_STEP_SUMMARY"
+            } | tee -a "$GITHUB_STEP_SUMMARY"
           fi
       - run: yarn build
       - run: yarn build-storybook
@@ -61,6 +63,33 @@ jobs:
           name: storybook-static
           path: storybook-static
           retention-days: 7
+
+  code-connect:
+    name: Publish Code Connect
+    needs: check
+    # A pull request from a fork has no secrets, so it gets the lint and parse in `check` only.
+    if: >-
+      github.event.action != 'closed' &&
+      (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: corepack enable
+      - run: yarn install --immutable
+      - name: Validate the mappings against the library, and publish them from main
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+        run: |
+          flags='--exit-on-unreadable-files --skip-update-check'
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            yarn figma connect publish $flags
+          else
+            yarn figma connect publish --dry-run $flags
+          fi
 
   storybook:
     name: Publish Storybook

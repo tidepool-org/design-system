@@ -26,7 +26,7 @@
   },
   "packageManager": "yarn@3.6.4",
   "scripts": {
-    "build": "rm -rf dist && yarn babel src --out-dir dist --copy-files --no-copy-ignored --ignore 'src/**/*.stories.js'",
+    "build": "rm -rf dist && yarn babel src --out-dir dist --copy-files --no-copy-ignored --ignore 'src/**/*.stories.js','src/**/*.figma.js'",
     "lint": "yarn eslint .",
     "test": "TZ=UTC NODE_ENV=test yarn jest --verbose",
     "storybook": "storybook dev -p 6006 --ci",
@@ -68,6 +68,7 @@
     "@emotion/babel-plugin": "11.3.0",
     "@emotion/react": "11.5.0",
     "@emotion/styled": "11.3.0",
+    "@figma/code-connect": "2.1.1",
     "@material-ui/core": "4.12.4",
     "@material-ui/icons": "4.11.3",
     "@material-ui/lab": "4.0.0-alpha.61",

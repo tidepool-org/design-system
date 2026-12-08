@@ -79,6 +79,19 @@ Figma has no unattended way to write, so a person brings the library up to date.
 1. A designer reviews and merges the branch, and the library is published.
 1. The stamped registry is merged here through a pull request.
 
+### Code Connect
+
+Each component set links to its code through a Code Connect template beside the component, `<Name>.figma.js` (theme-only sets keep theirs in `src/theme/`). Figma's Dev Mode shows the snippet the template builds from the selected instance's properties. The templates are not part of the package build.
+
+CI parses the templates on every pull request, checks them against the library on pull requests from this repository, and publishes them from `main`. The checks and the publish use a Figma access token, held in the `FIGMA_ACCESS_TOKEN` repository secret, with the Code Connect write and file content read scopes (on Figma's token screen, "Write and change component code" and "Read the contents of and render images from files"). A personal access token lasts at most 90 days, so replace the secret before it expires; a plan access token, created by a Figma admin on the Figma CLI tab of the developer hub, lasts up to a year and outlives its creator's account.
+
+```sh
+yarn figma connect parse                                  # what CI parses, without a token
+FIGMA_ACCESS_TOKEN=… yarn figma connect publish --dry-run # what CI checks against the library
+```
+
+When a set gains, renames or drops a property, update its template in the same pull request.
+
 ## Storybook
 
 Every pull request is linted, tested and built by GitHub Actions, and its Storybook is published as a preview; the workflow comments the preview's URL on the pull request and removes the preview when the pull request closes. The default branch's Storybook is published at the repository's GitHub Pages URL.
