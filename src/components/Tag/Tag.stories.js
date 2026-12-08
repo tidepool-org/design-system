@@ -7,6 +7,7 @@ import { Tag, TagList } from './Tag';
 
 export default {
   title: 'Tag',
+  // Probe for the Figma staleness summary in CI; closed without merging.
   args: {
     variant: 'default',
   },
