@@ -4,7 +4,7 @@
     "background": { "$value": "{system.white}" },
     "purpleMedium": { "$value": "{system.indigo30}" },
     "purpleDark": { "$value": "{system.purple90}" },
-    "purpleBright": { "$value": "{system.indigo30}" },
+    "purpleBright": { "$value": "{primary.purpleMedium}" },
     "blueGreyDark": { "$value": "{system.blue50}" },
     "blueGreyMedium": { "$value": "{system.blue30}" },
     "blueGreyLight": { "$value": "{system.blueGray50}" },
