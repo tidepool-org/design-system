@@ -719,27 +719,6 @@
         "actualName": "Checkbox",
         "exportName": "Checkbox",
         "props": {
-          "variant": {
-            "defaultValue": {
-              "value": "'default'",
-              "computed": false
-            },
-            "description": "",
-            "type": {
-              "name": "enum",
-              "value": [
-                {
-                  "value": "'default'",
-                  "computed": false
-                },
-                {
-                  "value": "'enlarged'",
-                  "computed": false
-                }
-              ]
-            },
-            "required": false
-          },
           "themeProps": {
             "defaultValue": {
               "value": "{}",
@@ -777,7 +756,7 @@
         {
           "id": "checkbox--checkbox-story",
           "name": "Single Checkbox",
-          "snippet": "const CheckboxStory = ({ defaultChecked, disabled, labelText, error, required, variant }) => {\n  const [isChecked, setChecked] = useState(defaultChecked);\n  const handleCheckbox = (e) => setChecked(e.target.checked);\n\n  return (\n    <>\n      <Checkbox\n        checked={isChecked}\n        disabled={disabled}\n        name=\"my-checkbox\"\n        label={labelText}\n        onChange={handleCheckbox}\n        required={required}\n        variant={variant}\n        error={error ? 'Invalid selection' : null}\n      />\n      <Checkbox\n        checked={isChecked}\n        disabled={disabled}\n        name=\"my-checkbox\"\n        label={\n          \"Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.\"\n        }\n        onChange={handleCheckbox}\n        required={required}\n        variant={variant}\n        error={error ? 'Invalid selection' : null}\n      />\n    </>\n  );\n};"
+          "snippet": "const CheckboxStory = ({ defaultChecked, disabled, labelText, error, required }) => {\n  const [isChecked, setChecked] = useState(defaultChecked);\n  const handleCheckbox = (e) => setChecked(e.target.checked);\n\n  return (\n    <>\n      <Checkbox\n        checked={isChecked}\n        disabled={disabled}\n        name=\"my-checkbox\"\n        label={labelText}\n        onChange={handleCheckbox}\n        required={required}\n        error={error ? 'Invalid selection' : null}\n      />\n      <Checkbox\n        checked={isChecked}\n        disabled={disabled}\n        name=\"my-checkbox\"\n        label={\n          \"Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.\"\n        }\n        onChange={handleCheckbox}\n        required={required}\n        error={error ? 'Invalid selection' : null}\n      />\n    </>\n  );\n};"
         }
       ],
       "import": "import { Checkbox } from '@tidepool/design-system';"
@@ -3621,6 +3600,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 1176
+    "durationMs": 1628
   }
 }

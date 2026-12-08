@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.2s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>1.6s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -1491,7 +1491,7 @@ import { Card } from '@tidepool/design-system';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
       <div class="badges">
-        <label for="c-5-checkbox-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-5-checkbox-props" class="badge ok as-toggle">2 prop types</label>
         <label for="c-5-checkbox-info" class="badge info as-toggle">1 info</label>
         <label for="c-5-checkbox-stories" class="badge ok as-toggle">1 story</label>
         
@@ -1527,15 +1527,13 @@ import { Card } from '@tidepool/design-system';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">2 prop types</span>
             </div>
             <pre><code>Component: src/components/Checkbox/Checkbox.js::Checkbox</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>label?: union
 
-themeProps?: shape = {}
-
-variant?: enum = &#39;default&#39;</code></pre>
+themeProps?: shape = {}</code></pre>
           </div>
         </div>
     
@@ -1558,7 +1556,7 @@ variant?: enum = &#39;default&#39;</code></pre>
               </div>
               
               
-              <pre><code>const CheckboxStory = ({ defaultChecked, disabled, labelText, error, required, variant }) =&gt; {
+              <pre><code>const CheckboxStory = ({ defaultChecked, disabled, labelText, error, required }) =&gt; {
   const [isChecked, setChecked] = useState(defaultChecked);
   const handleCheckbox = (e) =&gt; setChecked(e.target.checked);
 
@@ -1571,7 +1569,6 @@ variant?: enum = &#39;default&#39;</code></pre>
         label={labelText}
         onChange={handleCheckbox}
         required={required}
-        variant={variant}
         error={error ? &#39;Invalid selection&#39; : null}
       /&gt;
       &lt;Checkbox
@@ -1583,7 +1580,6 @@ variant?: enum = &#39;default&#39;</code></pre>
         }
         onChange={handleCheckbox}
         required={required}
-        variant={variant}
         error={error ? &#39;Invalid selection&#39; : null}
       /&gt;
     &lt;/&gt;
