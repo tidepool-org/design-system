@@ -54,7 +54,7 @@ const StyledCheckboxLabel = styled(Text)`
 `;
 
 export function Checkbox(props) {
-  const { error, required, label, themeProps, variant, ...checkboxProps } = props;
+  const { error, required, label, themeProps, ...checkboxProps } = props;
 
   const classNames = cx({
     checked: props.checked,
@@ -68,7 +68,7 @@ export function Checkbox(props) {
       <Box
         as={Label}
         theme={baseTheme}
-        variant={`inputs.checkboxes.${variant}`}
+        variant="inputs.checkboxes.default"
         sx={{
           backgroundColor: 'inherit',
           display: 'inline-flex !important',
@@ -95,11 +95,9 @@ Checkbox.propTypes = {
   ...CheckboxProps,
   themeProps: PropTypes.shape(LabelProps),
   label: PropTypes.oneOfType([PropTypes.string, PropTypes.element]),
-  variant: PropTypes.oneOf(['default', 'enlarged']),
 };
 
 Checkbox.defaultProps = {
-  variant: 'default',
   themeProps: {},
 };
 

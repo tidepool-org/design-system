@@ -5,10 +5,6 @@ import figma from 'figma';
 const instance = figma.selectedInstance;
 
 const label = instance.getString('Label');
-const variant = instance.getEnum('Variant', {
-  default: '',
-  enlarged: ' variant="enlarged"',
-});
 const state = instance.getEnum('State', {
   unchecked: '',
   checked: ' checked',
@@ -17,7 +13,7 @@ const state = instance.getEnum('State', {
 });
 
 export default {
-  example: figma.code`<Checkbox label="${label}"${variant}${state} onChange={handleChange} />`,
+  example: figma.code`<Checkbox label="${label}"${state} onChange={handleChange} />`,
   imports: ["import { Checkbox } from '@tidepool/design-system';"],
   id: 'checkbox',
   metadata: { nestable: true },

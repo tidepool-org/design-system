@@ -13,7 +13,6 @@ export const CheckboxStory = {
     labelText: 'Check Me',
     error: false,
     required: false,
-    variant: 'default',
   },
   argTypes: {
     defaultChecked: { name: 'Default Checked', control: 'boolean' },
@@ -21,14 +20,9 @@ export const CheckboxStory = {
     labelText: { name: 'Label Text', control: 'text' },
     error: { name: 'Errored', control: 'boolean' },
     required: { name: 'Required', control: 'boolean' },
-    variant: {
-      name: 'Variant',
-      control: { type: 'inline-radio', labels: { default: 'Default', enlarged: 'Enlarged' } },
-      options: ['default', 'enlarged'],
-    },
   },
 
-  render: ({ defaultChecked, disabled, labelText, error, required, variant }) => {
+  render: ({ defaultChecked, disabled, labelText, error, required }) => {
     const [isChecked, setChecked] = useState(defaultChecked);
     const handleCheckbox = (e) => setChecked(e.target.checked);
 
@@ -41,7 +35,6 @@ export const CheckboxStory = {
           label={labelText}
           onChange={handleCheckbox}
           required={required}
-          variant={variant}
           error={error ? 'Invalid selection' : null}
         />
         <Checkbox
@@ -53,7 +46,6 @@ export const CheckboxStory = {
           }
           onChange={handleCheckbox}
           required={required}
-          variant={variant}
           error={error ? 'Invalid selection' : null}
         />
       </>
