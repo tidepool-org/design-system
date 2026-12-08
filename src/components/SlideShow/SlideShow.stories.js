@@ -70,7 +70,7 @@ export const SlideShows = {
   parameters: {
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/design/LdoOQCUyQKIS2d6fUhfFJx/Cloud-to-Cloud?node-id=2044-16648&t=uxeFnlP3CHzgkNRt-0',
+      url: 'https://www.figma.com/design/v6Oq70QLGZz4zUUQaercbs/Tidepool-Web---DESIGN-SYSTEM?node-id=2198-1310',
     },
   },
 };

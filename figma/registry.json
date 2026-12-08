@@ -120,6 +120,41 @@
       "version": "0.4.0",
       "date": "2026-12-07"
     },
+    "DatePicker": {
+      "figma": {
+        "name": "DatePicker",
+        "key": "c3c2ccdc3a4a97ae32b025f8c1e8f069f7b3e9e2",
+        "nodeId": "2196:1246"
+      },
+      "stories": [
+        "date-pickers--date-picker-story"
+      ],
+      "themeFiles": [
+        "src/components/InputStyles/InputStyles.js"
+      ],
+      "hash": "168bd05c014f8e072441cd49b5e135070c3ac3964253478d8f401d90c596687c",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "DateRangePicker": {
+      "figma": {
+        "name": "DateRangePicker",
+        "key": "055d15f96d44c886dcfe59a2d74b3be8b9cc799e",
+        "nodeId": "2197:1326"
+      },
+      "stories": [
+        "date-pickers--date-range-picker-story",
+        "date-pickers--empty",
+        "date-pickers--required",
+        "date-pickers--with-errors"
+      ],
+      "themeFiles": [
+        "src/components/InputStyles/InputStyles.js"
+      ],
+      "hash": "0d0828b130a04dd0e37b27e3724891249c2b8f272a79246287286b5ea8ab77be",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
     "DeltaBar": {
       "figma": {
         "name": "DeltaBar",
@@ -220,6 +255,22 @@
       ],
       "themeFiles": [],
       "hash": "4aa26fecb413624ab057ccaf64601ee07364079e035a3c5ddaae4bf59a57cb4a",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "Pagination": {
+      "figma": {
+        "name": "Pagination",
+        "key": "79627d392a646ada7a3bd22c3f75986f64f2dc89",
+        "nodeId": "2168:942"
+      },
+      "stories": [
+        "pagination--pagination-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/paginators.js"
+      ],
+      "hash": "16b4b34046c19416ef07e9b25dafe218b39f3b1f500ef3f6bc020335acff5da2",
       "version": "0.4.0",
       "date": "2026-12-07"
     },
@@ -336,6 +387,71 @@
         "src/theme/base/inputs.js"
       ],
       "hash": "524100ecc2955566246d36aab13e3fb6692a2e63aee6048bceaca5f07b996f4d",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "SlideShow": {
+      "figma": {
+        "name": "SlideShow",
+        "key": "6bfb5add728f9ba24cf519f42eeafba0b5fd1c9d",
+        "nodeId": "2198:1310"
+      },
+      "stories": [
+        "slideshows--slide-shows"
+      ],
+      "themeFiles": [
+        "src/theme/base/icons.js"
+      ],
+      "hash": "f53d0c65d9cb1ec4df220dbd2c844ee65b1dc83c3387468fc4c4818608dcc74e",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "Stepper": {
+      "figma": {
+        "name": "Stepper",
+        "key": "9177759e30120eff88a482c0db3a3a537f741ae4",
+        "nodeId": "2174:783"
+      },
+      "stories": [
+        "stepper--stepper-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/steppers.js"
+      ],
+      "hash": "e724885f6d975ed7ea91b28e17e4bb9ecb6540c563eab905607dbbb6e67e789c",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "TabGroup": {
+      "figma": {
+        "name": "TabGroup",
+        "key": "a7756f0c5322c0ae548e39e51b1252c0f23f9af9",
+        "nodeId": "2172:730"
+      },
+      "stories": [
+        "tabs--tab-group-story"
+      ],
+      "themeFiles": [
+        "src/theme/base/tabGroups.js"
+      ],
+      "hash": "1374d4c1f5533c7ada851435ea2b908540b087a9b694ec9d0a042fdd79422e98",
+      "version": "0.4.0",
+      "date": "2026-12-07"
+    },
+    "Table": {
+      "figma": {
+        "name": "Table",
+        "key": "aeae2c94652f34f2b165f6a7d19b278ffe78cbed",
+        "nodeId": "2171:915"
+      },
+      "stories": [
+        "tables--simple",
+        "tables--paged"
+      ],
+      "themeFiles": [
+        "src/theme/base/tables.js"
+      ],
+      "hash": "453f491d9a337b051215137db53c2d7485693dc0b71c5c0408d3f81fb10f2496",
       "version": "0.4.0",
       "date": "2026-12-07"
     },
