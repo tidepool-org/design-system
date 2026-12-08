@@ -1,6 +1,6 @@
 {
   "name": "@tidepool/design-system",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Tidepool's web design system: the theme-ui theme and the React components behind Tidepool Web.",
   "license": "BSD-2-Clause",
   "main": "dist/index.js",
