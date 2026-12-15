@@ -1,0 +1,16 @@
+{
+  "name": "tidepool-design-system",
+  "owner": {
+    "name": "Tidepool"
+  },
+  "metadata": {
+    "description": "Tidepool's web design system skills for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "design-system",
+      "source": "./",
+      "description": "Keep the Figma library in step with tidepool-org/design-system, and turn design changes made in Figma into pull requests."
+    }
+  ]
+}

@@ -196,4 +196,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { definitions, verify };
+module.exports = { FILES, definitions, rgba, verify };

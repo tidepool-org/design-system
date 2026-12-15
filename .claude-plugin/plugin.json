@@ -1,0 +1,16 @@
+{
+  "name": "design-system",
+  "description": "Skills for Tidepool's web design system: keep the Figma library in step with this repo, and turn design changes made in Figma into pull requests.",
+  "author": {
+    "name": "Tidepool"
+  },
+  "homepage": "https://github.com/tidepool-org/design-system/blob/main/docs/designers.md",
+  "repository": "https://github.com/tidepool-org/design-system",
+  "license": "BSD-2-Clause",
+  "keywords": [
+    "figma",
+    "design-system",
+    "design-tokens",
+    "storybook"
+  ]
+}

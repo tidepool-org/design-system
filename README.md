@@ -49,10 +49,10 @@ Each component's stories sit beside it, in `src/components/<Name>/<Name>.stories
 
 ## Change a token
 
-The theme's colours, spacing, radii, type and shadows are design tokens, JSON files in `tokens/`; [`tokens/README.md`](tokens/README.md) describes their format and names. The theme is built from them, so a token change is a change to a JSON file:
+The theme's colours, spacing, radii, type and shadows are design tokens, JSON files in `tokens/`; [`tokens/README.md`](tokens/README.md) describes their format and names. The theme is built from them, so a token change is a change to a JSON file. A designer who changed variables on a branch of the Figma library runs the [`propose-tokens`](skills/propose-tokens/SKILL.md) skill, which makes the change below and opens the pull request; by hand:
 
 1. Edit the value in `tokens/primitives.tokens.json` or `tokens/semantic.tokens.json`.
-1. Run `yarn test`. `__tests__/theme/baseTheme.test.js` compares the whole theme with `__tests__/theme/baseTheme.fixture.json`, so it fails until the same value is changed in the fixture. That keeps every change to the theme visible in review.
+1. Run `yarn test`. It fails if a reference points at a token that does not exist, or if the assembled theme is missing a value a component reads.
 1. Open a pull request.
 1. Once it merges, bring the Figma library up to date. `yarn figma:definitions` prints the variables, text styles and effect styles the library should hold.
 
@@ -92,6 +92,17 @@ FIGMA_ACCESS_TOKEN=… yarn figma connect publish --dry-run # what CI checks aga
 
 When a set gains, renames or drops a property, update its template in the same pull request.
 
+## Claude Code skills
+
+The repo is a Claude Code plugin: the skills in `skills/` install from it, in this repo or any other, such as blip.
+
+```text
+/plugin marketplace add tidepool-org/design-system
+/plugin install design-system@tidepool-design-system
+```
+
+The skills use Figma's own plugin, `figma@claude-plugins-official`, for their Figma access. [`docs/designers.md`](docs/designers.md) sets a designer up from nothing to a running Storybook and describes each skill. [`docs/feature-designs.md`](docs/feature-designs.md) drafts how a feature's designs are kept in Figma.
+
 ## Storybook
 
 Every pull request is linted, tested and built by GitHub Actions, and its Storybook is published as a preview; the workflow comments the preview's URL on the pull request and removes the preview when the pull request closes. The default branch's Storybook is published at the repository's GitHub Pages URL.
@@ -110,7 +121,7 @@ To let an app try a branch before it merges, publish a prerelease from that bran
 
 ## Where the code came from
 
-The theme was copied from [blip](https://github.com/tidepool-org/blip) at commit `bcb4a3571` (`app/themes`), and its colour primitives from [viz](https://github.com/tidepool-org/viz) at `v1.61.0`, commit `1c4170f12` (`src/colors.js`). Their values now live in `tokens/`. A test guards the theme: it equals `__tests__/theme/baseTheme.fixture.json`, captured from blip at that commit.
+The theme was copied from [blip](https://github.com/tidepool-org/blip) at commit `bcb4a3571` (`app/themes`), and its colour primitives from [viz](https://github.com/tidepool-org/viz) at `v1.61.0`, commit `1c4170f12` (`src/colors.js`). Their values now live in `tokens/`.
 
 ## License
 

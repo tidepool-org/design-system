@@ -14,6 +14,7 @@ This repository is public. Never add credentials, tokens, `.env` files, app conf
 - **Storybook**: `yarn storybook` (port 6006)
 - **Build Storybook**: `yarn build-storybook`
 - **Figma definitions**: `yarn figma:definitions` prints the variables, text styles and effect styles the Figma library should hold, generated from `tokens/`; `yarn figma:definitions --verify <dump.json>` compares them with a dump read from the library and exits 1 on any difference
+- **Figma to tokens**: `yarn figma:to-tokens <variables.json> [--dry-run]` updates `tokens/` from a DTCG export of the library's variables and prints what changed; it exits 1 and writes nothing if any variable breaks the rules in `tokens/README.md`
 - **Figma staleness**: `yarn figma:status` lists each component as current, stale, not in Figma, removed in code or excluded; `yarn figma:check` exits 1 unless every one is current
 
 **Notes:**
@@ -32,13 +33,14 @@ This repository is public. Never add credentials, tokens, `.env` files, app conf
 - `tokens.js` - Entry point for `@tidepool/design-system/tokens`: the colour primitives `system`, `bgChart` and their merge
 - `scripts/` - Node scripts run from `package.json`, such as `tokens-to-figma.js`
 - `figma/` - What describes the Figma side: `library.json` holds the library's file key and name, never a branch key or an access token; `registry.json` records each component's Figma component set and the source version it was built from, and only `scripts/figma-registry.js stamp` writes its `hash`, `version` and `date`
-- `skills/<name>/SKILL.md` - Agent skills for this repo; `sync-figma` brings the Figma library in line with `tokens/` and with the components' stories
+- `skills/<name>/SKILL.md` - Agent skills for this repo; `sync-figma` brings the Figma library in line with `tokens/` and with the components' stories; `propose-tokens` turns variable changes on a Figma branch into a pull request against `tokens/`, through `scripts/figma-to-tokens.js`; `propose-component` drafts a visual component change from a Figma branch as a pull request, and hands anything else to engineering; `check-feature-file` reports, read-only, where a Figma feature file differs from `docs/feature-designs.md`; `design-from-code` builds a feature's screens in its Figma file from the app's stories, with library instances
+- `.claude-plugin/` - Makes the repo a Claude Code plugin and a marketplace that lists it, so the skills install with `/plugin`; `docs/designers.md` is the setup guide for the people who run them
 - `.storybook/` - Storybook config: the theme decorator, fonts and body typography for every story
 
 ## Tokens
 
 - Colours and the scale values (spacing, radii, font sizes, weights, line heights, fonts, shadows) are changed in `tokens/*.tokens.json`, never in JS. `src/theme/tokens.js` reads them into the theme.
-- A changed value also changes `__tests__/theme/baseTheme.fixture.json`, which records the whole theme; update both in the same pull request.
+- `yarn test` checks that every reference resolves and that the assembled theme has no missing value; it does not pin token values, so a token change needs no test change.
 - A value with no token stays a literal in its component until a token is proposed for it; `tokens/README.md` lists the known ones.
 
 ## Stories
@@ -116,3 +118,4 @@ import Button from '../Button/Button';
 
 - **Only use read-only git commands** such as `git status`, `git log`, `git diff`, `git show`, `git branch -l`, `git remote -v`
 - **Never run git commands that write or modify the git tree** such as `git commit`, `git push`, `git pull`, `git merge`, `git rebase`, `git checkout`, `git reset`, `git add`, `git rm`, `git stash`, `git cherry-pick`, `git revert`
+- **One exception, confirmed by the maintainer on 2026-12-15:** the `propose-tokens` and `propose-component` skills may create a branch, commit, push that branch and open a pull request, after the person running them approves the plan they are shown. They never commit to or push `main`, merge, force-push or delete a branch.

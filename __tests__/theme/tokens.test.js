@@ -1,4 +1,10 @@
+import filter from 'lodash/filter';
+import has from 'lodash/has';
+import map from 'lodash/map';
+
+import * as FontStyles from '../../src/components/FontStyles/FontStyles';
 import { resolveTokens } from '../../src/theme/tokens';
+import semantic from '../../tokens/semantic.tokens.json';
 
 const palette = {
   palette: {
@@ -67,5 +73,13 @@ describe('resolveTokens', () => {
       fontWeight: 'regular',
       lineHeight: 2,
     });
+  });
+});
+
+describe('typography tokens', () => {
+  it('has a typography token for the text variant of every FontStyles component', () => {
+    const variants = map(FontStyles, Component => Component({}).props.variant);
+
+    expect(filter(variants, variant => !has(semantic.typography, variant))).toEqual([]);
   });
 });
